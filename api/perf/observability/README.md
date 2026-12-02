@@ -4,9 +4,11 @@ O k6 envia a latência por rota direto do workflow (`perf-api.yml`). Este Alloy
 complementa com **CPU/RAM por container**, **métricas do host** e **logs**, tudo no
 mesmo Grafana Cloud, para cruzar "a rota ficou lenta" com "a API bateu em 1 vCPU".
 
-Ele roda no Debian, fora do workflow, e fica de pé entre as rodadas.
+Ele roda na instância EC2 `mintly-perf` (a mesma do runner `aws-perf`), fora do workflow,
+e sobe junto com ela (`restart: unless-stopped`). A instância fica parada entre as
+rodadas, então só há coleta enquanto ela está ligada. Ainda não foi validado na EC2.
 
-## Instalar no Debian
+## Instalar na instância
 
 ```bash
 cd api/perf/observability
@@ -27,7 +29,7 @@ Rode uma rodada do workflow e, no **Explore** do Grafana:
 - Métricas (fonte `grafanacloud-...-prom`):
   - `container_cpu_usage_seconds_total{name="mintly-perf-api"}`
   - `container_memory_working_set_bytes{name="mintly-perf-api"}`
-  - `node_cpu_seconds_total{host="debian-perf"}`
+  - `node_cpu_seconds_total{host="aws-perf"}`
 - Logs (fonte `grafanacloud-...-logs`): `{container="mintly-perf-api"}`
 
 Os containers do teste só existem durante a rodada; fora dela não há série nova.
@@ -43,6 +45,6 @@ Os containers do teste só existem durante a rodada; fora dela não há série n
 
 - O container é `privileged` (o cAdvisor exige) e monta o socket do Docker: é root
   no host. Só use este compose no PC de teste.
-- O `.env` tem o token de escrita do Alloy. Fica só no Debian (`chmod 600`), fora do
+- O `.env` tem o token de escrita do Alloy. Fica só na instância (`chmod 600`), fora do
   git e fora dos secrets do GitHub. Se vazar, revogue a policy `mintly-perf-alloy` no
   Grafana Cloud e gere outra.

@@ -16,7 +16,7 @@ prometheus.remote_write "cloud" {
   }
 
   external_labels = {
-    host   = "debian-perf",
+    host   = "aws-perf",
     source = "alloy",
   }
 }
@@ -73,7 +73,7 @@ loki.write "cloud" {
   }
 
   external_labels = {
-    host = "debian-perf",
+    host = "aws-perf",
   }
 }
 
