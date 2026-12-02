@@ -1,6 +1,8 @@
 name: API load test (k6)
 
-# Roda no PC extra (self-hosted runner) e o repo é público.
+# Roda numa instância EC2 (self-hosted runner, label `aws-perf`) e o repo é público.
+# A instância fica parada fora das rodadas (liga-se no console antes de abrir o PR);
+# o último passo do job a desliga, para não pagar por hora ociosa.
 # NÃO trocar `pull_request_target` por `pull_request`: com `pull_request` o
 # workflow executado é o do próprio PR, e um fork poderia editá-lo para rodar
 # código arbitrário neste PC. Com `pull_request_target` o YAML vem da branch base
@@ -34,7 +36,7 @@ jobs:
       github.event_name != 'pull_request_target' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.head.ref == 'development')
-    runs-on: [self-hosted, linux, x64]
+    runs-on: [self-hosted, linux, x64, aws-perf]
     timeout-minutes: 30
 
     steps:
@@ -224,3 +226,9 @@ jobs:
       - name: Cleanup
         if: always()
         run: docker rm -f "$PG_CONTAINER" "$REDIS_CONTAINER" "$API_CONTAINER" || true
+
+      # Para a instância (EC2 em stop: só o disco é cobrado). Com atraso de 2 min para
+      # o runner conseguir reportar o fim do job; always() cobre falha e cancelamento.
+      - name: Stop the instance
+        if: always()
+        run: sudo shutdown -h +2
