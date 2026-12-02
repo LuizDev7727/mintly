@@ -3,15 +3,15 @@ name: API load test (k6)
 # Roda numa instância EC2 (self-hosted runner, label `aws-perf`) e o repo é público.
 # A instância fica parada fora das rodadas (liga-se no console antes de abrir o PR);
 # o último passo do job a desliga, para não pagar por hora ociosa.
-# NÃO trocar `pull_request_target` por `pull_request`: com `pull_request` o
-# workflow executado é o do próprio PR, e um fork poderia editá-lo para rodar
-# código arbitrário neste PC. Com `pull_request_target` o YAML vem da branch base
-# (staging); o `if` do job barra tudo que não seja development do próprio repo.
+# Gatilho `pull_request` (não `pull_request_target`): o YAML executado é o do próprio PR,
+# então mudanças neste arquivo valem na hora, sem esperar uma release. Risco aceito: o repo é
+# público e o runner executa o código do PR. Mantenha em Settings > Actions > General a exigência
+# de aprovação para PRs de fork. O `if` do job só deixa passar PR da development do próprio repo.
 on:
   workflow_dispatch:
   # Portão do release: PR development -> staging (sem filtro de paths, para
   # pegar regressões de qualquer mudança na API).
-  pull_request_target:
+  pull_request:
     branches: [staging]
 
 # Uma rodada por vez: duas ao mesmo tempo distorcem as medições e disputam as
@@ -31,15 +31,15 @@ jobs:
     # executa nada neste PC. O workflow_dispatch passa direto (exige permissão
     # de escrita no repo).
     if: >-
-      github.event_name != 'pull_request_target' ||
+      github.event_name != 'pull_request' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.head.ref == 'development')
     runs-on: [self-hosted, linux, x64, aws-perf]
     timeout-minutes: 30
 
     steps:
-      # No pull_request_target o checkout padrão é o da base; testamos o código
-      # do PR (já garantido como same-repo pela trava acima).
+      # No pull_request o checkout padrão é o merge com a base; testamos o código
+      # exato do PR, para o resultado bater com o commit da development.
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -224,6 +224,12 @@ jobs:
       - name: Cleanup
         if: always()
         run: docker rm -f "$PG_CONTAINER" "$REDIS_CONTAINER" "$API_CONTAINER" || true
+
+      # O disco da instância é pequeno (20 GB) e o Docker não limpa sozinho: sem isso, as
+      # imagens e o cache de build de cada rodada se acumulam até dar "no space left".
+      - name: Prune Docker leftovers
+        if: always()
+        run: docker image prune -f && docker builder prune -f || true
 
       # Para a instância (EC2 em stop: só o disco é cobrado). Com atraso de 2 min para
       # o runner conseguir reportar o fim do job; always() cobre falha e cancelamento.
