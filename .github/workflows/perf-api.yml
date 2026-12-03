@@ -1,15 +1,17 @@
 name: API load test (k6)
 
-# Roda no PC extra (self-hosted runner) e o repo é público.
-# NÃO trocar `pull_request_target` por `pull_request`: com `pull_request` o
-# workflow executado é o do próprio PR, e um fork poderia editá-lo para rodar
-# código arbitrário neste PC. Com `pull_request_target` o YAML vem da branch base
-# (staging); o `if` do job barra tudo que não seja development do próprio repo.
+# Roda numa instância EC2 (self-hosted runner, label `aws-perf`) e o repo é público.
+# A instância fica parada fora das rodadas (liga-se no console antes de abrir o PR);
+# o último passo do job a desliga, para não pagar por hora ociosa.
+# Gatilho `pull_request` (não `pull_request_target`): o YAML executado é o do próprio PR,
+# então mudanças neste arquivo valem na hora, sem esperar uma release. Risco aceito: o repo é
+# público e o runner executa o código do PR. Mantenha em Settings > Actions > General a exigência
+# de aprovação para PRs de fork. O `if` do job só deixa passar PR da development do próprio repo.
 on:
   workflow_dispatch:
   # Portão do release: PR development -> staging (sem filtro de paths, para
   # pegar regressões de qualquer mudança na API).
-  pull_request_target:
+  pull_request:
     branches: [staging]
 
 # Uma rodada por vez: duas ao mesmo tempo distorcem as medições e disputam as
@@ -29,15 +31,15 @@ jobs:
     # executa nada neste PC. O workflow_dispatch passa direto (exige permissão
     # de escrita no repo).
     if: >-
-      github.event_name != 'pull_request_target' ||
+      github.event_name != 'pull_request' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.head.ref == 'development')
-    runs-on: [self-hosted, linux, x64]
+    runs-on: [self-hosted, linux, x64, aws-perf]
     timeout-minutes: 30
 
     steps:
-      # No pull_request_target o checkout padrão é o da base; testamos o código
-      # do PR (já garantido como same-repo pela trava acima).
+      # No pull_request o checkout padrão é o merge com a base; testamos o código
+      # exato do PR, para o resultado bater com o commit da development.
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -171,15 +173,39 @@ jobs:
       # --user: a imagem do k6 roda com um uid próprio e não conseguiria gravar
       # em results/, que pertence ao usuário do runner.
       # Rotas autenticadas que só leem do banco (login uma vez no setup do k6).
+      #
+      # Envio ao Grafana Cloud (Prometheus remote write): só acontece se os 3
+      # secrets existirem; sem eles o teste roda igual e só gera o artefato.
+      # O token vai por `-e NOME` (sem valor) para não aparecer na linha de comando.
+      # As tags sha/run_id identificam a rodada nos painéis.
       - name: Run k6 (authenticated routes)
+        env:
+          PROM_URL: ${{ secrets.GRAFANA_CLOUD_PROM_URL }}
+          PROM_USER: ${{ secrets.GRAFANA_CLOUD_PROM_USER }}
+          K6_PROMETHEUS_RW_PASSWORD: ${{ secrets.GRAFANA_CLOUD_K6_TOKEN }}
         run: |
           mkdir -p api/perf/results
+          OUT=()
+          if [ -n "$PROM_URL" ] && [ -n "$PROM_USER" ] && [ -n "$K6_PROMETHEUS_RW_PASSWORD" ]; then
+            OUT=(--out experimental-prometheus-rw)
+            echo "Métricas do k6 serão enviadas ao Grafana Cloud"
+          else
+            echo "Secrets do Grafana Cloud ausentes: envio de métricas pulado"
+          fi
           docker run --rm \
             --network host \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/api/perf:/perf" \
             -e BASE_URL=http://localhost:3000 \
-            grafana/k6:2.4.0 run \
+            -e K6_PROMETHEUS_RW_SERVER_URL="$PROM_URL" \
+            -e K6_PROMETHEUS_RW_USERNAME="$PROM_USER" \
+            -e K6_PROMETHEUS_RW_PASSWORD \
+            -e K6_PROMETHEUS_RW_TREND_STATS="p(50),p(90),p(95),p(99),avg,max" \
+            -e K6_PROMETHEUS_RW_STALE_MARKERS=true \
+            grafana/k6:2.4.0 run "${OUT[@]}" \
+              --tag sha="${GITHUB_SHA:0:8}" \
+              --tag run_id="$GITHUB_RUN_ID" \
+              --tag trigger="$GITHUB_EVENT_NAME" \
               --summary-export=/perf/results/routes-summary.json \
               /perf/k6/routes.js
 
@@ -198,3 +224,15 @@ jobs:
       - name: Cleanup
         if: always()
         run: docker rm -f "$PG_CONTAINER" "$REDIS_CONTAINER" "$API_CONTAINER" || true
+
+      # O disco da instância é pequeno (20 GB) e o Docker não limpa sozinho: sem isso, as
+      # imagens e o cache de build de cada rodada se acumulam até dar "no space left".
+      - name: Prune Docker leftovers
+        if: always()
+        run: docker image prune -f && docker builder prune -f || true
+
+      # Para a instância (EC2 em stop: só o disco é cobrado). Com atraso de 2 min para
+      # o runner conseguir reportar o fim do job; always() cobre falha e cancelamento.
+      - name: Stop the instance
+        if: always()
+        run: sudo shutdown -h +2
