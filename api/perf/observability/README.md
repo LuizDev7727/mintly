@@ -6,7 +6,8 @@ mesmo Grafana Cloud, para cruzar "a rota ficou lenta" com "a API bateu em 1 vCPU
 
 Ele roda na instância EC2 `mintly-perf` (a mesma do runner `aws-perf`), fora do workflow,
 e sobe junto com ela (`restart: unless-stopped`). A instância fica parada entre as
-rodadas, então só há coleta enquanto ela está ligada. Ainda não foi validado na EC2.
+rodadas, então só há coleta enquanto ela está ligada. Validado na EC2: métricas do host e dos
+containers (label `name`) e logs (label `container`) chegam ao Grafana Cloud.
 
 ## Instalar na instância
 
