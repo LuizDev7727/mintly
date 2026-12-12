@@ -21,8 +21,11 @@ jobs:
         id: changed
         run: |
           BASE="origin/${{ github.base_ref }}"
-          E2E=$(git diff --name-only ${BASE}...HEAD -- 'web/src/tests/e2e/**')
-          API=$(git diff --name-only ${BASE}...HEAD -- 'api/src/tests/**')
+          # Only real test files: vitest/playwright fail with "No test files found"
+          # when handed anything else (e.g. AGENTS.md or a factory changed in the PR).
+          TEST_FILE='\.(test|spec)\.[cm]?[jt]sx?$'
+          E2E=$(git diff --name-only ${BASE}...HEAD -- 'web/src/tests/e2e/**' | grep -E "$TEST_FILE" || true)
+          API=$(git diff --name-only ${BASE}...HEAD -- 'api/src/tests/**' | grep -E "$TEST_FILE" || true)
 
           E2E_FILES=$(echo "$E2E" | sed 's|^web/||' | tr '\n' ' ' | xargs)
           API_FILES=$(echo "$API" | sed 's|^api/||' | tr '\n' ' ' | xargs)
