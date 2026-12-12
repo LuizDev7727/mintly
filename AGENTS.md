@@ -1,4 +1,4 @@
-# Mintly — Claude Instructions
+# Mintly — Agent Instructions
 
 ## Git Flow
 
