@@ -1,23 +1,23 @@
 # api/ — Convenções
 
-Ver [`README.md`](./README.md) para stack, setup e scripts. Este arquivo cobre convenções de código transversais — cada subpasta relevante tem seu próprio `CLAUDE.md` mais específico (mapa abaixo); leia o mais próximo do arquivo que for editar antes de escrever código.
+Ver [`README.md`](./README.md) para stack, setup e scripts. Este arquivo cobre convenções de código transversais — cada subpasta relevante tem seu próprio `AGENTS.md` mais específico (mapa abaixo); leia o mais próximo do arquivo que for editar antes de escrever código.
 
 ## Bootstrap
 
 `server.ts` só sobe o listener HTTP; todo o registro de plugins Fastify (CORS, cookies, Swagger/Scalar em `/api/docs`, error handler) e de rotas acontece em `app.ts`. Rota nova = registrar em `app.ts`, nunca direto em `server.ts`.
 
-## Mapa de `CLAUDE.md` por pasta
+## Mapa de `AGENTS.md` por pasta
 
 | Pasta | Cobre |
 |---|---|
-| `src/functions/CLAUDE.md` | Anatomia de function, params/response, paginação, `Promise.all` |
-| `src/infra/http/routes/CLAUDE.md` | Padrão de rota Fastify + Zod, tracing |
-| `src/infra/trigger/CLAUDE.md` | Anatomia de task, waitpoints, orquestração |
-| `src/lib/CLAUDE.md` | Clientes singleton de serviços externos |
-| `src/utils/CLAUDE.md` | Helpers puros |
-| `src/tests/CLAUDE.md`, `src/tests/factories/CLAUDE.md` | Testes e factories |
+| `src/functions/AGENTS.md` | Anatomia de function, params/response, paginação, `Promise.all` |
+| `src/infra/http/routes/AGENTS.md` | Padrão de rota Fastify + Zod, tracing |
+| `src/infra/trigger/AGENTS.md` | Anatomia de task, waitpoints, orquestração |
+| `src/lib/AGENTS.md` | Clientes singleton de serviços externos |
+| `src/utils/AGENTS.md` | Helpers puros |
+| `src/tests/AGENTS.md`, `src/tests/factories/AGENTS.md` | Testes e factories |
 
-`src/webhooks/`, `src/schemas/`, `src/errors/` (abaixo) e `src/@types/` (augmentation do Fastify, `fastify.d.ts`) ainda não têm `CLAUDE.md` próprio — são pequenos o suficiente pra caber aqui.
+`src/webhooks/`, `src/schemas/`, `src/errors/` (abaixo) e `src/@types/` (augmentation do Fastify, `fastify.d.ts`) ainda não têm `AGENTS.md` próprio — são pequenos o suficiente pra caber aqui.
 
 ## Erros
 

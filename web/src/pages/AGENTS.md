@@ -21,11 +21,11 @@ export const Route = createFileRoute("/orgs/$slug/members/")({
 ## Estrutura de uma rota
 
 - Rota nova = uma pasta com `index.tsx`; `layout.tsx` para o layout da subárvore. Não crie rota como arquivo `.tsx` solto (`privacy-policy.tsx` e `terms-of-service.tsx` são exceções antigas, não copie).
-- Componentes usados só naquela rota ficam em `<rota>/-components/` (o `-` tira a pasta do roteamento). Só suba para `src/components/` o que for reaproveitado em mais de uma rota — ver `web/CLAUDE.md`.
+- Componentes usados só naquela rota ficam em `<rota>/-components/` (o `-` tira a pasta do roteamento). Só suba para `src/components/` o que for reaproveitado em mais de uma rota — ver `web/AGENTS.md`.
 
 ## Dados: `useQuery` + `*.http.ts`, não `loader`
 
-Os dados vêm de `useQuery` chamando uma função de `@/http/**/*.http.ts` (ver `src/http/CLAUDE.md` e a skill `tanstack-query`). `loader` existe em **um** único lugar do projeto — não é o padrão. Não faça `useEffect` + fetch.
+Os dados vêm de `useQuery` chamando uma função de `@/http/**/*.http.ts` (ver `src/http/AGENTS.md` e a skill `tanstack-query`). `loader` existe em **um** único lugar do projeto — não é o padrão. Não faça `useEffect` + fetch.
 
 ## Params e search params
 

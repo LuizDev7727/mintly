@@ -10,7 +10,7 @@
 
 - Route tests live in `src/tests/http/<resource>/<verb>-<resource>.test.ts` (e.g. `http/channel/create-channel.test.ts`, `http/project/get-projects.test.ts`); external `/api/v1/*` routes go in `http/external/`. Only cross-cutting tests such as `health.test.ts` sit directly in `src/tests/`.
 - All test files follow the pattern `*.test.ts`, and the name reflects the route being tested.
-- Test data comes from `src/tests/factories/` (see its `CLAUDE.md`). Factories must produce data the routes accept: a listed project needs a `runId`, and channel creation needs a `description`.
+- Test data comes from `src/tests/factories/` (see its `AGENTS.md`). Factories must produce data the routes accept: a listed project needs a `runId`, and channel creation needs a `description`.
 
 ## Global setup (`setup.ts`)
 

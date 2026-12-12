@@ -207,7 +207,7 @@ if (!record) {
 }
 ```
 
-The global handler (`src/infra/http/routes/error-handler.ts`, registered once in `app.ts`) maps each error class to a status code via `instanceof`. A new error class only takes effect once it's also added there — see `api/CLAUDE.md` for the full pattern.
+The global handler (`src/infra/http/routes/error-handler.ts`, registered once in `app.ts`) maps each error class to a status code via `instanceof`. A new error class only takes effect once it's also added there — see `api/AGENTS.md` for the full pattern.
 
 Only throw when something actually went wrong. Don't add defensive checks for impossible states.
 

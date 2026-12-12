@@ -1,6 +1,6 @@
 # src/components — Padrões e Convenções
 
-Componentes React **compartilhados entre rotas**. Componente usado só numa página fica colocalizado em `src/pages/<rota>/-components/` (ver `web/CLAUDE.md`) — antes de criar um arquivo aqui, confirmar que ele realmente precisa ser global.
+Componentes React **compartilhados entre rotas**. Componente usado só numa página fica colocalizado em `src/pages/<rota>/-components/` (ver `web/AGENTS.md`) — antes de criar um arquivo aqui, confirmar que ele realmente precisa ser global.
 
 ## `ui/` — primitivos shadcn
 
@@ -16,4 +16,4 @@ Arquivos soltos em `src/components/*.tsx` (sem subpasta) são o padrão dominant
 
 ## Nomenclatura
 
-`kebab-case.tsx`, um componente principal por arquivo, export nomeado (não `export default`) — consistente com o resto do projeto (`src/lib/CLAUDE.md`, `src/utils/CLAUDE.md`).
+`kebab-case.tsx`, um componente principal por arquivo, export nomeado (não `export default`) — consistente com o resto do projeto (`src/lib/AGENTS.md`, `src/utils/AGENTS.md`).

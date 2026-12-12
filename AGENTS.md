@@ -48,7 +48,7 @@ Cada pasta na raiz é um projeto independente, com seu próprio `package.json`/l
 
 ### `api/`
 
-Backend principal. **Fastify** + **Drizzle ORM** (Postgres) + **Zod** para validação, com **Trigger.dev** (`src/infra/trigger/`) orquestrando os pipelines assíncronos (conversão de vídeo, transcrição via Modal, detecção de melhores momentos via Gemini, renderização de clipes). Billing usage-based via **Polar.sh** (`src/lib/polar.ts`, `src/functions/organization/`), com organização = customer do Polar. Cada domínio (`src/functions/<recurso>/`, `src/infra/http/routes/internal/<recurso>/`) tem seu próprio `CLAUDE.md` com convenções detalhadas — sempre ler o mais específico antes de editar.
+Backend principal. **Fastify** + **Drizzle ORM** (Postgres) + **Zod** para validação, com **Trigger.dev** (`src/infra/trigger/`) orquestrando os pipelines assíncronos (conversão de vídeo, transcrição via Modal, detecção de melhores momentos via Gemini, renderização de clipes). Billing usage-based via **Polar.sh** (`src/lib/polar.ts`, `src/functions/organization/`), com organização = customer do Polar. Cada domínio (`src/functions/<recurso>/`, `src/infra/http/routes/internal/<recurso>/`) tem seu próprio `AGENTS.md` com convenções detalhadas — sempre ler o mais específico antes de editar.
 
 ### `web/`
 
@@ -72,7 +72,7 @@ Servidor **MCP** (Model Context Protocol) próprio do Mintly, rodando via stdio 
 
 ### MCPs do projeto (`.mcp.json` na raiz)
 
-Só o **Playwright MCP** (`@playwright/mcp`), usado para o agente abrir o app no browser e provar que uma mudança de tela funciona — ver "Validação no browser" em `web/CLAUDE.md`. A entrada usa `cmd /c npx` porque o projeto é desenvolvido em Windows nativo; em macOS/Linux troque por `"command": "npx"`. Usa `--browser msedge` porque o padrão do MCP exige o Google Chrome instalado no sistema, e o Edge já vem no Windows (perfil temporário, sem download); se preferir o Chrome, instale-o e remova a flag. O MCP grava snapshots em `.playwright-mcp/` no diretório em que roda — está no `.gitignore`.
+Só o **Playwright MCP** (`@playwright/mcp`), usado para o agente abrir o app no browser e provar que uma mudança de tela funciona — ver "Validação no browser" em `web/AGENTS.md`. A entrada usa `cmd /c npx` porque o projeto é desenvolvido em Windows nativo; em macOS/Linux troque por `"command": "npx"`. Usa `--browser msedge` porque o padrão do MCP exige o Google Chrome instalado no sistema, e o Edge já vem no Windows (perfil temporário, sem download); se preferir o Chrome, instale-o e remova a flag. O MCP grava snapshots em `.playwright-mcp/` no diretório em que roda — está no `.gitignore`.
 
 ### `infra/`
 

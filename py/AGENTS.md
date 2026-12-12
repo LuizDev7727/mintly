@@ -2,7 +2,7 @@
 
 Três serviços Python independentes, hospedados no **Modal** (GPU sob demanda), fora do processo principal da API (`api/`). Cada um é um app Modal separado, com sua própria imagem/deploy — não há um pacote Python compartilhado entre eles (por isso algumas coisas, como a tabela de preço de GPU, aparecem duplicadas nos arquivos).
 
-São chamados pelo Node (`api/src/infra/trigger/*.task.ts`) via HTTP, usando o padrão de waitpoint do Trigger.dev (ver `api/src/infra/trigger/CLAUDE.md`) — o Node dispara a chamada, gera um token de espera e fica suspenso até o Modal chamar de volta via `callback_url`.
+São chamados pelo Node (`api/src/infra/trigger/*.task.ts`) via HTTP, usando o padrão de waitpoint do Trigger.dev (ver `api/src/infra/trigger/AGENTS.md`) — o Node dispara a chamada, gera um token de espera e fica suspenso até o Modal chamar de volta via `callback_url`.
 
 ## Arquivos
 

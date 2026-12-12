@@ -1,19 +1,19 @@
 # web/ — Convenções
 
-Ver [`README.md`](./README.md) para stack, setup e scripts. Este arquivo cobre convenções transversais e o mapa de onde cada tipo de código deve morar — várias subpastas já têm `CLAUDE.md` próprio, mais detalhado; leia o mais específico antes de editar.
+Ver [`README.md`](./README.md) para stack, setup e scripts. Este arquivo cobre convenções transversais e o mapa de onde cada tipo de código deve morar — várias subpastas já têm `AGENTS.md` próprio, mais detalhado; leia o mais específico antes de editar.
 
-## Mapa de `CLAUDE.md` por pasta
+## Mapa de `AGENTS.md` por pasta
 
 | Pasta | Cobre |
 |---|---|
-| `src/pages/CLAUDE.md` | Rotas TanStack Router, loaders, layouts, search params |
-| `src/http/CLAUDE.md` | Clientes HTTP (`*.http.ts`), convenção de params/response |
-| `src/lib/CLAUDE.md` | Singletons de biblioteca externa (auth, query client, dayjs) |
-| `src/schemas/CLAUDE.md` | Schemas Zod de formulário, por domínio |
-| `src/types/CLAUDE.md` | Tipos de entidade de domínio compartilhados |
-| `src/utils/CLAUDE.md` | Funções puras reutilizáveis |
+| `src/pages/AGENTS.md` | Rotas TanStack Router, loaders, layouts, search params |
+| `src/http/AGENTS.md` | Clientes HTTP (`*.http.ts`), convenção de params/response |
+| `src/lib/AGENTS.md` | Singletons de biblioteca externa (auth, query client, dayjs) |
+| `src/schemas/AGENTS.md` | Schemas Zod de formulário, por domínio |
+| `src/types/AGENTS.md` | Tipos de entidade de domínio compartilhados |
+| `src/utils/AGENTS.md` | Funções puras reutilizáveis |
 
-`src/components/`, `src/hooks/`, `src/context/`, `src/storage/` ainda não têm `CLAUDE.md` próprio — convenções observadas abaixo.
+`src/components/`, `src/hooks/`, `src/context/`, `src/storage/` ainda não têm `AGENTS.md` próprio — convenções observadas abaixo.
 
 ## Onde um componente novo deve morar
 
@@ -47,7 +47,7 @@ Cliente `better-auth` com o plugin `organizationClient()` (multi-tenant: usuári
 
 ## Variáveis de ambiente
 
-Sempre via `@/env` (nunca `import.meta.env` direto) — ver `src/lib/CLAUDE.md`, regra 2.
+Sempre via `@/env` (nunca `import.meta.env` direto) — ver `src/lib/AGENTS.md`, regra 2.
 
 ## Estilo condicional — `data-*` em vez de ternário no `className`
 
