@@ -35,9 +35,17 @@ Classe `TextGenerationService` (`@app.cls(gpu="A100-40GB", ...)`). Os pesos do m
 
 Secret do Modal: `mintly-generate-text-secret` (`HF_TOKEN`, opcional — Qwen2.5 não é gated, só acelera o download).
 
+### `generate_audio.py` — `mintly-generate-audio`
+
+Text-to-speech via **VoxCPM2** (`openbmb/VoxCPM2`, pacote `voxcpm`, 2B params, ~8GB VRAM, saída 48kHz WAV). Recebe `text` + `callback_url` e opcionalmente `voice_description` (voice design — vira `(descrição)texto`), `reference_audio_url` (clonagem), `reference_text` (transcrição exata do áudio de referência → "ultimate cloning") e `style`. Sobe o WAV pro R2 (`audios/<uuid>.wav`) e o callback recebe `audio_url`, `output_key`, `size` e `cost`.
+
+Classe `AudioGenerationService` (`@app.cls(gpu="A10G", ...)`). Pesos num `modal.Volume` (`voxcpm-models`) em `/cache`, com `HF_HOME` setado antes de importar `voxcpm`.
+
+Secret do Modal: `mintly-generate-audio-secret` (`R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`; `HF_TOKEN` opcional). O `audio_url` é uma URL pré-assinada de 7 dias montada sobre o `R2_ENDPOINT`).
+
 ## Padrão: endpoint HTTP + job assíncrono + callback
 
-Os dois serviços seguem exatamente o mesmo formato — ao criar um serviço novo aqui, replique isso:
+Todos os serviços seguem exatamente o mesmo formato — ao criar um serviço novo aqui, replique isso:
 
 ```python
 @app.cls(gpu="A10G", timeout=900, retries=0, scaledown_window=20, secrets=[...])
@@ -98,9 +106,10 @@ cd py
 modal deploy main.py
 modal deploy transcribe_audio.py
 modal deploy generate_text.py
+modal deploy generate_audio.py
 ```
 
-As URLs dos endpoints ficam no Infisical (`MODAL_URL`, `MODAL_TRANSCRIBE_AUDIO_URL`, `MODAL_GENERATE_TEXT_URL`), lidas pelo Node via `getInfisicalSecret`.
+As URLs dos endpoints ficam no Infisical (`MODAL_URL`, `MODAL_TRANSCRIBE_AUDIO_URL`, `MODAL_GENERATE_TEXT_URL`, `MODAL_GENERATE_AUDIO_URL` — esta última ainda a criar após o deploy), lidas pelo Node via `getInfisicalSecret`.
 
 ## `instructions.md`
 
