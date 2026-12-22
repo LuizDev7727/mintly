@@ -65,14 +65,14 @@ export function NavUser() {
               data-signing-out={isSigningOut}
               className="h-12 cursor-pointer gap-2 data-[signing-out=true]:pointer-events-none data-[signing-out=true]:opacity-60 data-[state=open]:bg-sidebar-accent group-data-[collapsible=icon]:p-1!"
             >
-              <Avatar className="size-8">
+              <Avatar size="sm" className="rounded-lg">
                 {session?.user.image && (
                   <AvatarImage
                     src={session.user.image}
                     alt={session.user.name}
                   />
                 )}
-                <AvatarFallback>
+                <AvatarFallback className="rounded-lg">
                   {getInitials(session?.user.name ?? "CN")}
                 </AvatarFallback>
               </Avatar>
