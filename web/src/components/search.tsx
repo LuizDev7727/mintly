@@ -127,7 +127,7 @@ export function Search() {
           <SidebarMenuButton
             onClick={() => setOpen(true)}
             tooltip="Search"
-            className="cursor-pointer justify-between"
+            className="h-9 cursor-pointer justify-between text-muted-foreground"
           >
             <div className="flex items-center gap-2">
               <SearchIcon />

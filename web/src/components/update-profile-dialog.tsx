@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { UserPenIcon } from "lucide-react";
+import { UserIcon } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -24,8 +24,8 @@ export function UpdateProfileDialog({ name, logo, bio }: UpdateProfileDialogProp
     <Dialog onOpenChange={setIsEditProfileOpen} open={isEditProfileOpen}>
       <DialogTrigger className="cursor-pointer" asChild>
         <DropdownMenuItem onSelect={(event) => event.preventDefault()}>
-          <UserPenIcon />
-          <span>Edit profile</span>
+          <UserIcon />
+          <span>Profile</span>
         </DropdownMenuItem>
       </DialogTrigger>
       <DialogContent

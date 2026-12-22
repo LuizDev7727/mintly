@@ -8,9 +8,6 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-  args: {
-    orgSlug: "mintly",
-  },
   decorators: [
     (Story) => (
       <SidebarProvider>

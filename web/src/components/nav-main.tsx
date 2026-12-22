@@ -31,6 +31,7 @@ import {
 } from "./ui/collapsible";
 import { getMembersCountHttp } from "@/http/organization/get-members-count.http";
 import { getChannelsHttp } from "@/http/channel/get-channels.http";
+import { formatBadgeCount } from "@/utils/format-badge-count";
 
 export function NavMain() {
   const { slug } = useParams({ from: "/orgs/$slug" });
@@ -56,7 +57,7 @@ export function NavMain() {
         <AnimatedSidebarMenuItem>
           <SidebarNavButton icon={TvMinimal} label="Channels" description="Manage your organization's channels" to={"/orgs/$slug/channels"} params={{ slug }} />
           {
-            channelsData && <SidebarMenuBadge>{channelsData.channels.length}</SidebarMenuBadge>
+            channelsData && <SidebarMenuBadge>{formatBadgeCount(channelsData.channels.length)}</SidebarMenuBadge>
           }
         </AnimatedSidebarMenuItem>
 
@@ -75,7 +76,7 @@ export function NavMain() {
         <AnimatedSidebarMenuItem>
           <SidebarNavButton icon={UsersIcon} label="Members" description="Manage members and invitations" to={"/orgs/$slug/members"} params={{ slug }} />
           {
-            membersCountData && <SidebarMenuBadge>{membersCountData.count}</SidebarMenuBadge>
+            membersCountData && <SidebarMenuBadge>{formatBadgeCount(membersCountData.count)}</SidebarMenuBadge>
           }
         </AnimatedSidebarMenuItem>
 

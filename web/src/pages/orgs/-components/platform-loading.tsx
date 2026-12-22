@@ -1,15 +1,12 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
-import { OrganizationSwitcherLoading } from "@/components/organization-switcher-loading";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
@@ -18,21 +15,23 @@ import {
 import {
   Activity,
   ChartPieIcon,
-  ChevronsUpDown,
+  Ellipsis,
   LayoutDashboard,
-  Moon,
   Settings2Icon,
   TvMinimal,
   UsersIcon,
   Webhook,
+  Bell,
+  PanelLeftClose,
+  Search as SearchIcon,
 } from "lucide-react";
 
 const NAV_ITEMS = [
   { icon: LayoutDashboard, label: "Overview" },
   { icon: TvMinimal, label: "Channels" },
-  { icon: ChartPieIcon, label: "Usage" },
-  { icon: Webhook, label: "API & Webhooks", badge: "Beta" },
+  { icon: ChartPieIcon, label: "Usage & Billing" },
   { icon: Activity, label: "Activities" },
+  { icon: Webhook, label: "API & Webhooks" },
   { icon: UsersIcon, label: "Members" },
   { icon: Settings2Icon, label: "Settings" },
 ];
@@ -42,54 +41,43 @@ export function PlatformLoading() {
     <div className="pointer-events-none select-none">
       <SidebarProvider>
         <Sidebar collapsible="icon">
-          <SidebarHeader>
-            <OrganizationSwitcherLoading />
+          <SidebarHeader className="h-14 flex-row items-center gap-1 px-3">
+            <div className="flex h-9 flex-1 items-center gap-2 px-1.5">
+              <Skeleton className="size-6 shrink-0 rounded-full" />
+              <Skeleton className="h-3.5 w-24" />
+            </div>
+            <Bell className="mx-2 size-4 opacity-40" />
+            <PanelLeftClose className="mx-2 size-4 opacity-40" />
           </SidebarHeader>
 
           <SidebarContent>
             <div className="px-2 pt-2">
+              <div className="flex h-9 items-center gap-2 px-2 opacity-40">
+                <SearchIcon className="size-4" />
+                <span className="text-sm">Search</span>
+              </div>
               <Skeleton className="h-3 w-20 mb-2 ml-2" />
               <SidebarMenu>
-                {NAV_ITEMS.map(({ icon: Icon, label, badge }) => (
+                {NAV_ITEMS.map(({ icon: Icon, label }) => (
                   <SidebarMenuItem key={label}>
                     <SidebarMenuButton>
                       <Icon className="opacity-40" />
                       <span className="opacity-40">{label}</span>
                     </SidebarMenuButton>
-                    {badge && <SidebarMenuBadge>{badge}</SidebarMenuBadge>}
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
             </div>
 
-            <SidebarGroup className="mt-auto">
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <Moon className="opacity-40" />
-                    <span className="opacity-40">Appearance</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <Skeleton className="size-4 rounded-full" />
-                    <span className="opacity-40">Notifications</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroup>
           </SidebarContent>
 
           <SidebarFooter>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg">
-                  <Skeleton className="size-8 rounded-lg shrink-0" />
-                  <div className="grid flex-1 gap-1.5">
-                    <Skeleton className="h-3 w-24" />
-                    <Skeleton className="h-2.5 w-32" />
-                  </div>
-                  <ChevronsUpDown className="ml-auto size-4 opacity-40" />
+                <SidebarMenuButton className="h-12">
+                  <Skeleton className="size-8 rounded-full shrink-0" />
+                  <Skeleton className="h-3.5 w-24" />
+                  <Ellipsis className="ml-auto size-4 opacity-40" />
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

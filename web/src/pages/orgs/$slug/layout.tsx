@@ -7,7 +7,6 @@ import {
 import { AppSidebar } from "@/components/app-sidebar";
 import { authClient } from "@/lib/auth";
 import { getOnboardingHttp } from "@/http/onboarding/get-onboarding.http";
-import { NavUser } from "@/components/nav-user";
 import { NavigationBreadcrumb } from "@/components/navigation-breadcrumb";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -48,12 +47,11 @@ function OrganizationLayout() {
       <SidebarInset>
         <header className="sticky border-b border-input top-0 z-10 flex items-center justify-between bg-sidebar h-16.25 shrink-0 gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 pr-4">
           <div className="flex min-w-0 items-center gap-x-2 px-2">
-            <SidebarTrigger />
+            {/* No desktop o botão fica no cabeçalho da sidebar; no mobile ela é um painel e precisa de um gatilho fora dele. */}
+            <SidebarTrigger className="md:hidden" />
             <NavigationBreadcrumb/>
           </div>
           <div className="flex items-center gap-x-3">
-            <div className="bg-border h-5 w-px" />
-            <NavUser />
             {isAiChatEnabled && (
               <Button
                 variant="ghost"
