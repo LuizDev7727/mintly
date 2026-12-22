@@ -2,34 +2,24 @@ import type { ComponentProps } from "react";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarRail,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarGroupContent,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  useSidebar,
+  SidebarSeparator,
+  SidebarTrigger,
 } from "./ui/sidebar";
-import { OrganizationSwitcher } from "./organization-switcher";
 import { ChannelSwitcher } from "./channel-switcher";
 import { NavMain } from "./nav-main";
 import { useMatch } from "@tanstack/react-router";
 import { NavChannels } from "./nav-channels";
-import { Separator } from "./ui/separator";
-import { StarredFolders } from "./starred-folders";
+import { NavUser } from "./nav-user";
 import { Search } from "./search";
-import { ThemeToggle } from "./theme-toggle";
 import { PendingInvites } from "./pending-invites";
-import { SwitchViewMode } from "./switch-view-mode";
 import { useScrollFade } from "@/hooks/use-scroll-fade";
 
 type AppSidebarProps = ComponentProps<typeof Sidebar>;
 
 export function AppSidebar({ ...props }: AppSidebarProps) {
-
-  const { state } = useSidebar();
   const { ref: contentRef } = useScrollFade<HTMLDivElement>();
 
   const matchRoute = useMatch({
@@ -41,20 +31,13 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
 
   return (
     <Sidebar collapsible="icon" {...props}>
-      <div className="flex h-16 items-center justify-between gap-2 px-4 group-data-[state=expanded]:pr-2 transition-[height] duration-200 ease-linear group-data-[collapsible=icon]:h-12 group-data-[collapsible=icon]:justify-center">
-        <img
-          src="/logo.svg"
-          className="size-6 shrink-0"
-        />
-      </div>
-      <Separator />
-      <SidebarHeader>
-        <OrganizationSwitcher />
-        {
-          isChannelRoute && (
-            <ChannelSwitcher />
-          )
-        }
+      <SidebarHeader className="h-14 flex-row items-center gap-1 px-3 group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:py-3">
+        <div className="min-w-0 flex-1 group-data-[collapsible=icon]:flex-none">
+          <ChannelSwitcher />
+        </div>
+        <PendingInvites />
+        {/* Recolhida, a barra vira uma coluna de ícones com o botão de recolher no topo. */}
+        <SidebarTrigger className="text-muted-foreground group-data-[collapsible=icon]:order-first" />
       </SidebarHeader>
 
       <SidebarContent
@@ -64,62 +47,18 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
         <div className="px-2">
           <Search />
         </div>
-        <div className="hidden px-4 group-data-[collapsible=icon]:block">
-          <Separator />
-        </div>
         <NavMain />
-        {
-          isChannelRoute && (
-            <>
-              <div className="px-4">
-                <Separator />
-              </div>
-              <NavChannels />
-              <div className="px-4">
-                <Separator />
-              </div>
-              <StarredFolders />
-            </>
-          )
-        }
+        {isChannelRoute && (
+          <>
+            <SidebarSeparator className="mx-3 w-auto" />
+            <NavChannels />
+          </>
+        )}
       </SidebarContent>
 
-      <SidebarGroup>
-        <SidebarGroupLabel>Other</SidebarGroupLabel>
-        <SidebarGroupContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <div
-                data-sidebar={state}
-                className="flex items-center gap-2 p-2"
-              >
-                <div className="flex size-4 shrink-0 items-center justify-center">
-                  <ThemeToggle />
-                </div>
-                {state === "expanded" && (
-                  <span>Appearance</span>
-                )}
-              </div>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
-                <div className="flex size-4 shrink-0 items-center justify-center">
-                  <PendingInvites/>
-                </div>
-                <span>Notifications</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem className="flex items-center data-[sidebar=collapsed]:px-0">
-              <SidebarMenuButton>
-                <div className="flex size-4 shrink-0 items-center justify-center">
-                  <SwitchViewMode/>
-                </div>
-                <span>Switch View</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
+      <SidebarFooter>
+        <NavUser />
+      </SidebarFooter>
 
       <SidebarRail />
     </Sidebar>

@@ -8,10 +8,12 @@ import {
   SidebarGroupLabel,
   SidebarMenuBadge,
 } from "@/components/ui/sidebar";
-import { Bot, Settings, Workflow, Video, Clapperboard, Toolbox } from "lucide-react";
+import { Bot, Settings2Icon, Workflow, Video, Clapperboard, Toolbox } from "lucide-react";
 import { useParams } from "@tanstack/react-router";
 import { getIntegrationsHttp } from "@/http/integration/get-integrations.http";
 import { useQuery } from "@tanstack/react-query";
+import { formatBadgeCount } from "@/utils/format-badge-count";
+import { StarredFolders } from "./starred-folders";
 
 export function NavChannels() {
   const { slug, channel } = useParams({
@@ -46,13 +48,14 @@ export function NavChannels() {
         <AnimatedSidebarMenuItem>
           <SidebarNavButton icon={Workflow} label="Integrations" description="Connect your social networks" to={"/orgs/$slug/channels/$channel/integrations"} params={{ slug, channel }} />
           {
-            integrationsData && <SidebarMenuBadge>{integrationsData.integrations.length}</SidebarMenuBadge>
+            integrationsData && <SidebarMenuBadge>{formatBadgeCount(integrationsData.integrations.length)}</SidebarMenuBadge>
           }
         </AnimatedSidebarMenuItem>
 
         <AnimatedSidebarMenuItem>
-          <SidebarNavButton icon={Settings} label="Settings" description="Manage channel settings" to={"/orgs/$slug/channels/$channel/settings"} params={{ slug, channel }} />
+          <SidebarNavButton icon={Settings2Icon} label="Settings" description="Manage channel settings" to={"/orgs/$slug/channels/$channel/settings"} params={{ slug, channel }} />
         </AnimatedSidebarMenuItem>
+        <StarredFolders />
       </AnimatedSidebarMenu>
     </SidebarGroup>
   );

@@ -10,7 +10,7 @@ Alguns arquivos em `ui/` já são compostos além do shadcn puro (`chart.tsx` �
 
 ## Fora de `ui/` — componentes de domínio compartilhados
 
-Arquivos soltos em `src/components/*.tsx` (sem subpasta) são o padrão dominante: componentes usados em mais de uma rota, cada um numa responsabilidade única — navegação/shell (`app-sidebar.tsx`, `nav-*.tsx`, `organization-switcher.tsx`, `channel-switcher.tsx`, `theme-*.tsx`), formulários reaproveitados (`create-channel-form.tsx`, `create-organization-form.tsx`), ícones de provider (`tiktok-icon.tsx`, `youtube-icon.tsx`, `provider-icons.tsx`) etc.
+Arquivos soltos em `src/components/*.tsx` (sem subpasta) são o padrão dominante: componentes usados em mais de uma rota, cada um numa responsabilidade única — navegação/shell (`app-sidebar.tsx`, `nav-*.tsx`, `channel-switcher.tsx`, `segmented-control.tsx`, `theme-*.tsx`), formulários reaproveitados (`create-channel-form.tsx`, `create-organization-form.tsx`), ícones de provider (`tiktok-icon.tsx`, `youtube-icon.tsx`, `provider-icons.tsx`) etc.
 
 **Nota**: existe uma única subpasta de domínio, `profile/` (`update-profile-form.tsx`) — é exceção isolada, não um padrão de "uma subpasta por domínio" a ser replicado. Formulários de domínio equivalentes (`create-channel-form.tsx`, `create-organization-form.tsx`, `update-profile-dialog.tsx`) ficam soltos no nível de `components/`, não em subpastas. Ao adicionar um componente de domínio novo, siga o padrão majoritário (arquivo solto), a menos que alinhado explicitamente o contrário.
 

@@ -30,7 +30,7 @@ export function SidebarNavButton({
         hidden: false,
         sideOffset: 8,
       }}
-      className="text-muted-foreground data-[current=true]:bg-foreground/5 data-[current=true]:font-medium data-[current=true]:text-foreground data-[current=true]:hover:bg-foreground/5!"
+      className="h-9 text-muted-foreground data-[current=true]:bg-foreground/5 data-[current=true]:font-medium data-[current=true]:text-foreground data-[current=true]:hover:bg-foreground/5!"
       asChild
     >
       <NavLink {...linkProps}>

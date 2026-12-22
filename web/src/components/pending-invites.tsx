@@ -17,7 +17,6 @@ import {
 } from "@/http/invitation/get-pending-invites.http";
 import { acceptInviteHttp } from "@/http/invitation/accept-invite.http";
 import { declineInviteHttp } from "@/http/invitation/decline-invite.http";
-import { Badge } from "./ui/badge";
 
 export function PendingInvites() {
   const queryClient = useQueryClient();
@@ -84,21 +83,24 @@ export function PendingInvites() {
     <Popover>
       <PopoverTrigger asChild>
         <button
+          type="button"
           aria-label="Open notifications"
-          className="relative px-0.5"
+          className="relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground data-[state=open]:bg-sidebar-accent disabled:pointer-events-none disabled:opacity-60"
           disabled={isLoading}
-          // size="icon-sm"
-          // variant="ghost"
         >
           <Bell size={16} />
           {unreadCount > 0 && (
-            <Badge className="-top-2 -translate-x-1/2 absolute left-full min-w-5 px-1">
-              {unreadCount > 99 ? "99+" : unreadCount}
-            </Badge>
+            <>
+              <span
+                aria-hidden="true"
+                className="absolute top-1 right-1.5 size-2 rounded-full bg-primary ring-2 ring-sidebar"
+              />
+              <span className="sr-only">{unreadCount} pending invites</span>
+            </>
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent className="ml-4 p-1">
+      <PopoverContent align="start" className="p-1">
         <div className="flex items-baseline justify-between px-3 pt-2">
           <div className="font-semibold text-sm">Pending Invites</div>
         </div>
