@@ -24,6 +24,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { SearchResultsSkeleton } from "@/components/search-results-skeleton"
 import { SearchCardsIllustration } from "@/components/search-cards-illustration"
 import { StackedCardsIllustration } from "@/components/stacked-cards-illustration"
 import { dayjs } from "@/lib/dayjs"
@@ -164,7 +165,7 @@ export function Search() {
                   </EmptyMedia>
                   <EmptyTitle className="text-sm">Looking for something ?</EmptyTitle>
                   <EmptyDescription className="text-xs">
-                    Type a keyword and we'll search through posts, projects and
+                    Type more than 2 keywords and we'll search through posts, projects and
                     folders.
                   </EmptyDescription>
                 </EmptyHeader>
@@ -172,7 +173,7 @@ export function Search() {
             </CommandEmpty>
           )}
           {shouldSearch && isLoading && (
-            <CommandEmpty>Searching...</CommandEmpty>
+            <SearchResultsSkeleton />
           )}
           {shouldSearch && !isLoading && !hasResults && (
             <CommandEmpty className="py-0">
