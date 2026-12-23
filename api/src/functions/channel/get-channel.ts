@@ -13,6 +13,7 @@ type GetChannelParams = {
 type GetChannelResponse = {
   id: string;
   name: string;
+  description: string;
 };
 
 export async function getChannel(
@@ -24,6 +25,7 @@ export async function getChannel(
     .select({
       id: channelsTable.id,
       name: channelsTable.name,
+      description: channelsTable.description,
     })
     .from(channelsTable)
     .where(
@@ -40,5 +42,5 @@ export async function getChannel(
     throw new ResourceNotFoundError("Channel not found");
   }
 
-  return channel;
+  return { ...channel, description: channel.description ?? "" };
 }
