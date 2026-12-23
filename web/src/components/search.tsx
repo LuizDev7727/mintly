@@ -11,12 +11,21 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
 import { Kbd } from "@/components/ui/kbd"
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { SearchCardsIllustration } from "@/components/search-cards-illustration"
+import { StackedCardsIllustration } from "@/components/stacked-cards-illustration"
 import { dayjs } from "@/lib/dayjs"
 import {
   getSearchResultsHttp,
@@ -147,13 +156,38 @@ export function Search() {
         />
         <CommandList>
           {!shouldSearch && (
-            <CommandEmpty>Type at least 2 characters to search.</CommandEmpty>
+            <CommandEmpty className="py-0">
+              <Empty className="p-0 py-8">
+                <EmptyHeader>
+                  <EmptyMedia>
+                    <SearchCardsIllustration />
+                  </EmptyMedia>
+                  <EmptyTitle className="text-sm">Looking for something ?</EmptyTitle>
+                  <EmptyDescription className="text-xs">
+                    Type a keyword and we'll search through posts, projects and
+                    folders.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+            </CommandEmpty>
           )}
           {shouldSearch && isLoading && (
             <CommandEmpty>Searching...</CommandEmpty>
           )}
           {shouldSearch && !isLoading && !hasResults && (
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty className="py-0">
+              <Empty className="p-0 py-8">
+                <EmptyHeader>
+                  <EmptyMedia>
+                    <StackedCardsIllustration />
+                  </EmptyMedia>
+                  <EmptyTitle className="text-sm">No results found</EmptyTitle>
+                  <EmptyDescription className="text-xs">
+                    Nothing matches your search. Try a different keyword.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+            </CommandEmpty>
           )}
           {data && data.posts.length > 0 && (
             <CommandGroup heading="Posts">
