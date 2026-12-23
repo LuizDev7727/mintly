@@ -10,12 +10,12 @@ import {
   updateOrganizationSchema,
   type UpdateOrganizationFormType,
 } from "@/schemas/organization/update-organization.schema";
+import { UnsavedChangesBar } from "@/components/unsaved-changes-bar";
 import { uploadFile } from "@/utils/upload-file";
 import { DeleteOrganization } from "./delete-organization";
 import { OrganizationLogoField } from "./organization-logo-field";
 import { OrganizationSlugField } from "./organization-slug-field";
 import { OrganizationWebsiteField } from "./organization-website-field";
-import { UnsavedChangesBar } from "./unsaved-changes-bar";
 
 type GeneralTabProps = {
   name: string;
