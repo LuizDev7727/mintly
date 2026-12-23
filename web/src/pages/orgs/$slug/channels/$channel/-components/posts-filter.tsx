@@ -2,7 +2,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { MoveToFolderButton } from "./move-to-folder-button";
 import {
   Sheet,
   SheetContent,
@@ -236,8 +235,6 @@ export function PostsFilter() {
           <RotateCcw className="size-4" />
           Reload
         </Button>
-
-        <MoveToFolderButton />
       </div>
     </div>
   );
