@@ -34,6 +34,7 @@ import { Route as OrgsSlugChannelsChannelAiIndexRouteImport } from './pages/orgs
 import { Route as OrgsSlugChannelsChannelPostIdIndexRouteImport } from './pages/orgs/$slug/channels/$channel/$postId/index'
 import { Route as OrgsSlugChannelsChannelProjectsCreateProjectIndexRouteImport } from './pages/orgs/$slug/channels/$channel/projects/create-project/index'
 import { Route as OrgsSlugChannelsChannelProjectsProjectIdIndexRouteImport } from './pages/orgs/$slug/channels/$channel/projects/$projectId/index'
+import { Route as OrgsSlugChannelsChannelCreateUploadV2IndexRouteImport } from './pages/orgs/$slug/channels/$channel/create-upload/v2/index'
 
 const AuthLayoutRoute = AuthLayoutRouteImport.update({
   id: '/_auth',
@@ -172,6 +173,12 @@ const OrgsSlugChannelsChannelProjectsProjectIdIndexRoute =
     path: '/projects/$projectId/',
     getParentRoute: () => OrgsSlugChannelsChannelLayoutRoute,
   } as any)
+const OrgsSlugChannelsChannelCreateUploadV2IndexRoute =
+  OrgsSlugChannelsChannelCreateUploadV2IndexRouteImport.update({
+    id: '/create-upload/v2/',
+    path: '/create-upload/v2/',
+    getParentRoute: () => OrgsSlugChannelsChannelLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/orgs/$slug/channels/$channel/integrations/': typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   '/orgs/$slug/channels/$channel/projects/': typeof OrgsSlugChannelsChannelProjectsIndexRoute
   '/orgs/$slug/channels/$channel/settings/': typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  '/orgs/$slug/channels/$channel/create-upload/v2/': typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   '/orgs/$slug/channels/$channel/projects/$projectId/': typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   '/orgs/$slug/channels/$channel/projects/create-project/': typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -220,6 +228,7 @@ export interface FileRoutesByTo {
   '/orgs/$slug/channels/$channel/integrations': typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   '/orgs/$slug/channels/$channel/projects': typeof OrgsSlugChannelsChannelProjectsIndexRoute
   '/orgs/$slug/channels/$channel/settings': typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  '/orgs/$slug/channels/$channel/create-upload/v2': typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   '/orgs/$slug/channels/$channel/projects/$projectId': typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   '/orgs/$slug/channels/$channel/projects/create-project': typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -248,6 +257,7 @@ export interface FileRoutesById {
   '/orgs/$slug/channels/$channel/integrations/': typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   '/orgs/$slug/channels/$channel/projects/': typeof OrgsSlugChannelsChannelProjectsIndexRoute
   '/orgs/$slug/channels/$channel/settings/': typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  '/orgs/$slug/channels/$channel/create-upload/v2/': typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   '/orgs/$slug/channels/$channel/projects/$projectId/': typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   '/orgs/$slug/channels/$channel/projects/create-project/': typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/orgs/$slug/channels/$channel/integrations/'
     | '/orgs/$slug/channels/$channel/projects/'
     | '/orgs/$slug/channels/$channel/settings/'
+    | '/orgs/$slug/channels/$channel/create-upload/v2/'
     | '/orgs/$slug/channels/$channel/projects/$projectId/'
     | '/orgs/$slug/channels/$channel/projects/create-project/'
   fileRoutesByTo: FileRoutesByTo
@@ -300,6 +311,7 @@ export interface FileRouteTypes {
     | '/orgs/$slug/channels/$channel/integrations'
     | '/orgs/$slug/channels/$channel/projects'
     | '/orgs/$slug/channels/$channel/settings'
+    | '/orgs/$slug/channels/$channel/create-upload/v2'
     | '/orgs/$slug/channels/$channel/projects/$projectId'
     | '/orgs/$slug/channels/$channel/projects/create-project'
   id:
@@ -327,6 +339,7 @@ export interface FileRouteTypes {
     | '/orgs/$slug/channels/$channel/integrations/'
     | '/orgs/$slug/channels/$channel/projects/'
     | '/orgs/$slug/channels/$channel/settings/'
+    | '/orgs/$slug/channels/$channel/create-upload/v2/'
     | '/orgs/$slug/channels/$channel/projects/$projectId/'
     | '/orgs/$slug/channels/$channel/projects/create-project/'
   fileRoutesById: FileRoutesById
@@ -514,6 +527,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRouteImport
       parentRoute: typeof OrgsSlugChannelsChannelLayoutRoute
     }
+    '/orgs/$slug/channels/$channel/create-upload/v2/': {
+      id: '/orgs/$slug/channels/$channel/create-upload/v2/'
+      path: '/create-upload/v2'
+      fullPath: '/orgs/$slug/channels/$channel/create-upload/v2/'
+      preLoaderRoute: typeof OrgsSlugChannelsChannelCreateUploadV2IndexRouteImport
+      parentRoute: typeof OrgsSlugChannelsChannelLayoutRoute
+    }
   }
 }
 
@@ -542,6 +562,7 @@ interface OrgsSlugChannelsChannelLayoutRouteChildren {
   OrgsSlugChannelsChannelIntegrationsIndexRoute: typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   OrgsSlugChannelsChannelProjectsIndexRoute: typeof OrgsSlugChannelsChannelProjectsIndexRoute
   OrgsSlugChannelsChannelSettingsIndexRoute: typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  OrgsSlugChannelsChannelCreateUploadV2IndexRoute: typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   OrgsSlugChannelsChannelProjectsProjectIdIndexRoute: typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute: typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -562,6 +583,8 @@ const OrgsSlugChannelsChannelLayoutRouteChildren: OrgsSlugChannelsChannelLayoutR
       OrgsSlugChannelsChannelProjectsIndexRoute,
     OrgsSlugChannelsChannelSettingsIndexRoute:
       OrgsSlugChannelsChannelSettingsIndexRoute,
+    OrgsSlugChannelsChannelCreateUploadV2IndexRoute:
+      OrgsSlugChannelsChannelCreateUploadV2IndexRoute,
     OrgsSlugChannelsChannelProjectsProjectIdIndexRoute:
       OrgsSlugChannelsChannelProjectsProjectIdIndexRoute,
     OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute:
