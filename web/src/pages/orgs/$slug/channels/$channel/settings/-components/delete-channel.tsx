@@ -1,10 +1,4 @@
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { DangerZone } from "@/components/danger-zone";
 import { ConfirmDeleteChannelDialog } from "./confirm-delete-channel-dialog";
 
 type DeleteChannelProps = {
@@ -12,23 +6,15 @@ type DeleteChannelProps = {
   name: string;
 };
 
-export function DeleteChannel(params: DeleteChannelProps) {
-  const { id, name } = params;
+export function DeleteChannel({ id, name }: DeleteChannelProps) {
   return (
-    <Card className="bg-transparent shadow-none">
-      <CardHeader className="border-b">
-        <CardTitle>Delete Channel</CardTitle>
-        <CardDescription>
-          This will permanently delete your channel. This action is
-          irreversible, so proceed with caution.
-        </CardDescription>
-      </CardHeader>
-      <CardFooter className="justify-between">
-        <p className="text-sm text-destructive">
-          This action cannot be undone!
-        </p>
-        <ConfirmDeleteChannelDialog id={id} name={name} />
-      </CardFooter>
-    </Card>
+    <DangerZone
+      title="Delete channel"
+      description="Permanently remove this channel and everything in it."
+      warning="Deleting this channel will also remove its posts and projects"
+      hint="Its integrations are disconnected. Make sure you have downloaded anything you want to keep."
+    >
+      <ConfirmDeleteChannelDialog id={id} name={name} />
+    </DangerZone>
   );
 }

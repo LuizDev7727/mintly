@@ -1,14 +1,7 @@
-import { z } from "zod";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Settings } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { GeneralTab } from "./-components/general/general-tab";
 import { getActiveOrganizationHttp } from "@/http/organization/get-active-organization.http";
-import { useQuery } from "@tanstack/react-query";
-
-const settingsSearchSchema = z.object({
-  tab: z.enum(["general"]).default("general"),
-});
 
 export const Route = createFileRoute("/orgs/$slug/settings/")({
   head: () => ({
@@ -17,18 +10,10 @@ export const Route = createFileRoute("/orgs/$slug/settings/")({
       { name: "description", content: "Organization settings." },
     ],
   }),
-  validateSearch: settingsSearchSchema,
   component: SettingsPage,
 });
 
-const navItems = [
-  { id: "general", label: "General", icon: Settings },
-] as const;
-
 function SettingsPage() {
-  const { slug } = Route.useParams();
-  const { tab } = Route.useSearch();
-
   const { data } = useQuery({
     queryKey: ["active-organization"],
     queryFn: getActiveOrganizationHttp,
@@ -37,45 +22,22 @@ function SettingsPage() {
   const organization = data?.organization;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold">Settings</h1>
+    <div className="mx-auto flex w-full max-w-160 flex-1 flex-col gap-6 pt-2">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold">Organization</h1>
         <p className="text-sm text-muted-foreground">
-          Manage your organization settings
+          Manage the name, logo and public page of your organization.
         </p>
       </div>
 
-      <div className="flex flex-col gap-4 md:flex-row md:gap-8">
-        <nav className="flex gap-0.5 overflow-x-auto md:w-44 md:shrink-0 md:flex-col md:overflow-visible">
-          {navItems.map(({ id, label, icon: Icon }) => (
-            <Link
-              key={id}
-              to="/orgs/$slug/settings"
-              params={{ slug }}
-              search={{ tab: id }}
-              data-tab={id}
-              className={cn(
-                "flex shrink-0 items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors",
-                tab === id
-                  ? "bg-accent text-accent-foreground font-medium"
-                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}
-            >
-              <Icon className="size-4" />
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          {tab === "general" && (
-            <GeneralTab
-              name={organization!.name}
-              avatarUrl={organization!.logo}
-            />
-          )}
-        </div>
-      </div>
+      {organization && (
+        <GeneralTab
+          key={organization.id}
+          name={organization.name}
+          slug={organization.slug}
+          logoUrl={organization.logo}
+        />
+      )}
     </div>
   );
 }

@@ -21,6 +21,7 @@ import { Route as OrgsSlugSettingsIndexRouteImport } from './pages/orgs/$slug/se
 import { Route as OrgsSlugMembersIndexRouteImport } from './pages/orgs/$slug/members/index'
 import { Route as OrgsSlugChannelsIndexRouteImport } from './pages/orgs/$slug/channels/index'
 import { Route as OrgsSlugActivitiesIndexRouteImport } from './pages/orgs/$slug/activities/index'
+import { Route as AuthSignUpOnboardingIndexRouteImport } from './pages/_auth/sign-up/onboarding/index'
 import { Route as OrgsSlugChannelsChannelLayoutRouteImport } from './pages/orgs/$slug/channels/$channel/layout'
 import { Route as OrgsSlugWebhooksWebhookIdIndexRouteImport } from './pages/orgs/$slug/webhooks/$webhookId/index'
 import { Route as OrgsSlugChannelsChannelIndexRouteImport } from './pages/orgs/$slug/channels/$channel/index'
@@ -33,6 +34,7 @@ import { Route as OrgsSlugChannelsChannelAiIndexRouteImport } from './pages/orgs
 import { Route as OrgsSlugChannelsChannelPostIdIndexRouteImport } from './pages/orgs/$slug/channels/$channel/$postId/index'
 import { Route as OrgsSlugChannelsChannelProjectsCreateProjectIndexRouteImport } from './pages/orgs/$slug/channels/$channel/projects/create-project/index'
 import { Route as OrgsSlugChannelsChannelProjectsProjectIdIndexRouteImport } from './pages/orgs/$slug/channels/$channel/projects/$projectId/index'
+import { Route as OrgsSlugChannelsChannelCreateUploadV2IndexRouteImport } from './pages/orgs/$slug/channels/$channel/create-upload/v2/index'
 
 const AuthLayoutRoute = AuthLayoutRouteImport.update({
   id: '/_auth',
@@ -93,6 +95,12 @@ const OrgsSlugActivitiesIndexRoute = OrgsSlugActivitiesIndexRouteImport.update({
   path: '/activities/',
   getParentRoute: () => OrgsSlugLayoutRoute,
 } as any)
+const AuthSignUpOnboardingIndexRoute =
+  AuthSignUpOnboardingIndexRouteImport.update({
+    id: '/sign-up/onboarding/',
+    path: '/sign-up/onboarding/',
+    getParentRoute: () => AuthLayoutRoute,
+  } as any)
 const OrgsSlugChannelsChannelLayoutRoute =
   OrgsSlugChannelsChannelLayoutRouteImport.update({
     id: '/channels/$channel',
@@ -165,6 +173,12 @@ const OrgsSlugChannelsChannelProjectsProjectIdIndexRoute =
     path: '/projects/$projectId/',
     getParentRoute: () => OrgsSlugChannelsChannelLayoutRoute,
   } as any)
+const OrgsSlugChannelsChannelCreateUploadV2IndexRoute =
+  OrgsSlugChannelsChannelCreateUploadV2IndexRouteImport.update({
+    id: '/create-upload/v2/',
+    path: '/create-upload/v2/',
+    getParentRoute: () => OrgsSlugChannelsChannelLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute
@@ -173,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/sign-up/': typeof AuthSignUpIndexRoute
   '/orgs/$slug/': typeof OrgsSlugIndexRoute
   '/orgs/$slug/channels/$channel': typeof OrgsSlugChannelsChannelLayoutRouteWithChildren
+  '/sign-up/onboarding/': typeof AuthSignUpOnboardingIndexRoute
   '/orgs/$slug/activities/': typeof OrgsSlugActivitiesIndexRoute
   '/orgs/$slug/channels/': typeof OrgsSlugChannelsIndexRoute
   '/orgs/$slug/members/': typeof OrgsSlugMembersIndexRoute
@@ -188,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/orgs/$slug/channels/$channel/integrations/': typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   '/orgs/$slug/channels/$channel/projects/': typeof OrgsSlugChannelsChannelProjectsIndexRoute
   '/orgs/$slug/channels/$channel/settings/': typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  '/orgs/$slug/channels/$channel/create-upload/v2/': typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   '/orgs/$slug/channels/$channel/projects/$projectId/': typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   '/orgs/$slug/channels/$channel/projects/create-project/': typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -196,6 +212,7 @@ export interface FileRoutesByTo {
   '/orgs': typeof OrgsIndexRoute
   '/sign-up': typeof AuthSignUpIndexRoute
   '/orgs/$slug': typeof OrgsSlugIndexRoute
+  '/sign-up/onboarding': typeof AuthSignUpOnboardingIndexRoute
   '/orgs/$slug/activities': typeof OrgsSlugActivitiesIndexRoute
   '/orgs/$slug/channels': typeof OrgsSlugChannelsIndexRoute
   '/orgs/$slug/members': typeof OrgsSlugMembersIndexRoute
@@ -211,6 +228,7 @@ export interface FileRoutesByTo {
   '/orgs/$slug/channels/$channel/integrations': typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   '/orgs/$slug/channels/$channel/projects': typeof OrgsSlugChannelsChannelProjectsIndexRoute
   '/orgs/$slug/channels/$channel/settings': typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  '/orgs/$slug/channels/$channel/create-upload/v2': typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   '/orgs/$slug/channels/$channel/projects/$projectId': typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   '/orgs/$slug/channels/$channel/projects/create-project': typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -223,6 +241,7 @@ export interface FileRoutesById {
   '/_auth/sign-up/': typeof AuthSignUpIndexRoute
   '/orgs/$slug/': typeof OrgsSlugIndexRoute
   '/orgs/$slug/channels/$channel': typeof OrgsSlugChannelsChannelLayoutRouteWithChildren
+  '/_auth/sign-up/onboarding/': typeof AuthSignUpOnboardingIndexRoute
   '/orgs/$slug/activities/': typeof OrgsSlugActivitiesIndexRoute
   '/orgs/$slug/channels/': typeof OrgsSlugChannelsIndexRoute
   '/orgs/$slug/members/': typeof OrgsSlugMembersIndexRoute
@@ -238,6 +257,7 @@ export interface FileRoutesById {
   '/orgs/$slug/channels/$channel/integrations/': typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   '/orgs/$slug/channels/$channel/projects/': typeof OrgsSlugChannelsChannelProjectsIndexRoute
   '/orgs/$slug/channels/$channel/settings/': typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  '/orgs/$slug/channels/$channel/create-upload/v2/': typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   '/orgs/$slug/channels/$channel/projects/$projectId/': typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   '/orgs/$slug/channels/$channel/projects/create-project/': typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -250,6 +270,7 @@ export interface FileRouteTypes {
     | '/sign-up/'
     | '/orgs/$slug/'
     | '/orgs/$slug/channels/$channel'
+    | '/sign-up/onboarding/'
     | '/orgs/$slug/activities/'
     | '/orgs/$slug/channels/'
     | '/orgs/$slug/members/'
@@ -265,6 +286,7 @@ export interface FileRouteTypes {
     | '/orgs/$slug/channels/$channel/integrations/'
     | '/orgs/$slug/channels/$channel/projects/'
     | '/orgs/$slug/channels/$channel/settings/'
+    | '/orgs/$slug/channels/$channel/create-upload/v2/'
     | '/orgs/$slug/channels/$channel/projects/$projectId/'
     | '/orgs/$slug/channels/$channel/projects/create-project/'
   fileRoutesByTo: FileRoutesByTo
@@ -273,6 +295,7 @@ export interface FileRouteTypes {
     | '/orgs'
     | '/sign-up'
     | '/orgs/$slug'
+    | '/sign-up/onboarding'
     | '/orgs/$slug/activities'
     | '/orgs/$slug/channels'
     | '/orgs/$slug/members'
@@ -288,6 +311,7 @@ export interface FileRouteTypes {
     | '/orgs/$slug/channels/$channel/integrations'
     | '/orgs/$slug/channels/$channel/projects'
     | '/orgs/$slug/channels/$channel/settings'
+    | '/orgs/$slug/channels/$channel/create-upload/v2'
     | '/orgs/$slug/channels/$channel/projects/$projectId'
     | '/orgs/$slug/channels/$channel/projects/create-project'
   id:
@@ -299,6 +323,7 @@ export interface FileRouteTypes {
     | '/_auth/sign-up/'
     | '/orgs/$slug/'
     | '/orgs/$slug/channels/$channel'
+    | '/_auth/sign-up/onboarding/'
     | '/orgs/$slug/activities/'
     | '/orgs/$slug/channels/'
     | '/orgs/$slug/members/'
@@ -314,6 +339,7 @@ export interface FileRouteTypes {
     | '/orgs/$slug/channels/$channel/integrations/'
     | '/orgs/$slug/channels/$channel/projects/'
     | '/orgs/$slug/channels/$channel/settings/'
+    | '/orgs/$slug/channels/$channel/create-upload/v2/'
     | '/orgs/$slug/channels/$channel/projects/$projectId/'
     | '/orgs/$slug/channels/$channel/projects/create-project/'
   fileRoutesById: FileRoutesById
@@ -410,6 +436,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrgsSlugActivitiesIndexRouteImport
       parentRoute: typeof OrgsSlugLayoutRoute
     }
+    '/_auth/sign-up/onboarding/': {
+      id: '/_auth/sign-up/onboarding/'
+      path: '/sign-up/onboarding'
+      fullPath: '/sign-up/onboarding/'
+      preLoaderRoute: typeof AuthSignUpOnboardingIndexRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
     '/orgs/$slug/channels/$channel': {
       id: '/orgs/$slug/channels/$channel'
       path: '/channels/$channel'
@@ -494,17 +527,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRouteImport
       parentRoute: typeof OrgsSlugChannelsChannelLayoutRoute
     }
+    '/orgs/$slug/channels/$channel/create-upload/v2/': {
+      id: '/orgs/$slug/channels/$channel/create-upload/v2/'
+      path: '/create-upload/v2'
+      fullPath: '/orgs/$slug/channels/$channel/create-upload/v2/'
+      preLoaderRoute: typeof OrgsSlugChannelsChannelCreateUploadV2IndexRouteImport
+      parentRoute: typeof OrgsSlugChannelsChannelLayoutRoute
+    }
   }
 }
 
 interface AuthLayoutRouteChildren {
   AuthIndexRoute: typeof AuthIndexRoute
   AuthSignUpIndexRoute: typeof AuthSignUpIndexRoute
+  AuthSignUpOnboardingIndexRoute: typeof AuthSignUpOnboardingIndexRoute
 }
 
 const AuthLayoutRouteChildren: AuthLayoutRouteChildren = {
   AuthIndexRoute: AuthIndexRoute,
   AuthSignUpIndexRoute: AuthSignUpIndexRoute,
+  AuthSignUpOnboardingIndexRoute: AuthSignUpOnboardingIndexRoute,
 }
 
 const AuthLayoutRouteWithChildren = AuthLayoutRoute._addFileChildren(
@@ -520,6 +562,7 @@ interface OrgsSlugChannelsChannelLayoutRouteChildren {
   OrgsSlugChannelsChannelIntegrationsIndexRoute: typeof OrgsSlugChannelsChannelIntegrationsIndexRoute
   OrgsSlugChannelsChannelProjectsIndexRoute: typeof OrgsSlugChannelsChannelProjectsIndexRoute
   OrgsSlugChannelsChannelSettingsIndexRoute: typeof OrgsSlugChannelsChannelSettingsIndexRoute
+  OrgsSlugChannelsChannelCreateUploadV2IndexRoute: typeof OrgsSlugChannelsChannelCreateUploadV2IndexRoute
   OrgsSlugChannelsChannelProjectsProjectIdIndexRoute: typeof OrgsSlugChannelsChannelProjectsProjectIdIndexRoute
   OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute: typeof OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute
 }
@@ -540,6 +583,8 @@ const OrgsSlugChannelsChannelLayoutRouteChildren: OrgsSlugChannelsChannelLayoutR
       OrgsSlugChannelsChannelProjectsIndexRoute,
     OrgsSlugChannelsChannelSettingsIndexRoute:
       OrgsSlugChannelsChannelSettingsIndexRoute,
+    OrgsSlugChannelsChannelCreateUploadV2IndexRoute:
+      OrgsSlugChannelsChannelCreateUploadV2IndexRoute,
     OrgsSlugChannelsChannelProjectsProjectIdIndexRoute:
       OrgsSlugChannelsChannelProjectsProjectIdIndexRoute,
     OrgsSlugChannelsChannelProjectsCreateProjectIndexRoute:

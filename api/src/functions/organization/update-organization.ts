@@ -9,7 +9,8 @@ type UpdateOrganizationProps = {
   userId: string;
   slug: string;
   name: string;
-  avatarKey: string | null;
+  // undefined keeps the current logo; null removes it
+  avatarKey?: string | null;
 };
 
 export async function updateOrganization({
@@ -27,7 +28,8 @@ export async function updateOrganization({
     throw new ResourceNotFoundError(`Organization with slug ${slug} not found`);
   }
 
-  const hasAvatarChanged = avatarKey !== currentOrganization.logo;
+  const hasAvatarChanged =
+    avatarKey !== undefined && avatarKey !== currentOrganization.logo;
 
   if (avatarKey && hasAvatarChanged) {
     // só um arquivo que o próprio usuário enviou pode virar o avatar
@@ -41,7 +43,7 @@ export async function updateOrganization({
     .update(organizationsTable)
     .set({
       name: name,
-      logo: avatarKey,
+      logo: avatarKey === undefined ? currentOrganization.logo : avatarKey,
     })
     .where(
       eq(organizationsTable.slug, slug),

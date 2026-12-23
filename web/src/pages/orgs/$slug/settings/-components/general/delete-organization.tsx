@@ -1,28 +1,20 @@
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { DangerZone } from "@/components/danger-zone";
 import { ConfirmDeleteOrganizationDialog } from "./confirm-delete-organization-dialog";
 
-export function DeleteOrganization() {
+type DeleteOrganizationProps = {
+  name: string;
+  slug: string;
+};
+
+export function DeleteOrganization({ name, slug }: DeleteOrganizationProps) {
   return (
-    <Card className="bg-transparent shadow-none">
-      <CardHeader className="border-b">
-        <CardTitle>Delete Organization</CardTitle>
-        <CardDescription>
-          This will permanently delete your organization. This action is
-          irreversible, so proceed with caution.
-        </CardDescription>
-      </CardHeader>
-      <CardFooter className="justify-between">
-        <p className="text-sm text-destructive">
-          This action cannot be undone!
-        </p>
-        <ConfirmDeleteOrganizationDialog />
-      </CardFooter>
-    </Card>
+    <DangerZone
+      title="Delete organization"
+      description="Permanently remove your organization and everything in it."
+      warning="Deleting this organization will also remove its channels and posts"
+      hint="Make sure you have downloaded anything you want to keep."
+    >
+      <ConfirmDeleteOrganizationDialog name={name} slug={slug} />
+    </DangerZone>
   );
 }

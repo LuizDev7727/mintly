@@ -6,13 +6,9 @@ import type { GetStarredFoldersResponse } from "@/http/folder/get-starred-folder
 import { getStarredFoldersHttp } from "@/http/folder/get-starred-folders.http";
 import { removeStarredFolderHttp } from "@/http/folder/remove-starred-folder.http";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import {
-  SidebarGroup,
-  SidebarMenu,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "./ui/sidebar";
+import { AnimatedSidebarMenuItem } from "./animated-sidebar-menu";
+import { SidebarMenuBadge, SidebarMenuButton } from "./ui/sidebar";
+import { formatBadgeCount } from "@/utils/format-badge-count";
 
 export function StarredFolders() {
   const { slug, channel } = useParams({
@@ -65,19 +61,17 @@ export function StarredFolders() {
   const isStarredFoldersEmpty = folders.length === 0;
 
   return (
-    <SidebarGroup>
-      <SidebarMenu>
-        <SidebarMenuItem>
+    <AnimatedSidebarMenuItem>
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
-              <SidebarMenuButton className="cursor-pointer">
+              <SidebarMenuButton className="h-9 cursor-pointer text-muted-foreground">
                 <Star />
-                <span>Starred Folders</span>
+                <span>Starred folders</span>
               </SidebarMenuButton>
             </PopoverTrigger>
             <PopoverContent side="right" align="start" className="w-64 p-2">
               <p className="px-2 pb-2 text-xs font-medium text-muted-foreground">
-                Starred Folders
+                Starred folders
               </p>
 
               {isStarredFoldersEmpty ? (
@@ -115,10 +109,8 @@ export function StarredFolders() {
             </PopoverContent>
           </Popover>
           {!isStarredFoldersEmpty && (
-            <SidebarMenuBadge>{folders.length}</SidebarMenuBadge>
+            <SidebarMenuBadge className="text-muted-foreground">{formatBadgeCount(folders.length)}</SidebarMenuBadge>
           )}
-        </SidebarMenuItem>
-      </SidebarMenu>
-    </SidebarGroup>
+    </AnimatedSidebarMenuItem>
   );
 }

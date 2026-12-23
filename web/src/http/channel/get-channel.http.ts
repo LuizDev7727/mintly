@@ -8,6 +8,7 @@ type GetChannelParams = {
 export type GetChannelResponse = {
   id: string;
   name: string;
+  description: string;
 };
 
 export async function getChannelHttp(

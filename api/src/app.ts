@@ -16,6 +16,8 @@ import { env } from "./env.ts";
 import { getInfisicalSecret } from "./utils/infisical/get-infisical-secret.ts";
 import { errorHandler } from "./infra/http/routes/error-handler.ts";
 import { protectChannelRoutes } from "./infra/http/middleware/check-channel.ts";
+import { getOnboardingRoute } from "./infra/http/routes/internal/onboarding/get-onboarding.route.ts";
+import { skipOnboardingInviteRoute } from "./infra/http/routes/internal/onboarding/skip-onboarding-invite.route.ts";
 import { getHealthRoute } from "./infra/http/routes/internal/health/get-health.route.ts";
 import { authRoute } from "./infra/http/routes/internal/auth/auth.route.ts";
 import { getChannelsRoute } from "./infra/http/routes/internal/channel/get-channels.route.ts";
@@ -50,6 +52,7 @@ import { getProjectsRoute } from "./infra/http/routes/internal/project/get-proje
 import { getProjectRoute } from "./infra/http/routes/internal/project/get-project.route.ts";
 import { searchResourcesRoute } from "./infra/http/routes/internal/search/search-resources.route.ts";
 import { createProjectRoute } from "./infra/http/routes/internal/project/create-project.route.ts";
+import { generateAudioRoute } from "./infra/http/routes/internal/audio/generate-audio.route.ts";
 import { getBestMomentsRoute } from "./infra/http/routes/internal/best-moment/get-best-moments.route.ts";
 import { sendBestMomentToSocialMediaRoute } from "./infra/http/routes/internal/best-moment/send-best-moment-to-social-media.route.ts";
 import { getIntegrationsRoute } from "./infra/http/routes/internal/integration/get-integrations.route.ts";
@@ -87,6 +90,7 @@ import { tiktokCallbackRoute } from "./infra/http/routes/internal/integration/ti
 import { requestInstagramIntegrationUrlRoute } from "./infra/http/routes/internal/integration/request-instagram-integration-url.route.ts";
 import { instagramCallbackRoute } from "./infra/http/routes/internal/integration/instagram-callback.route.ts";
 import { getProjectsExternalRoute } from "./infra/http/routes/external/get-projects.route.ts";
+import { generateAudioExternalRoute } from "./infra/http/routes/external/generate-audio.route.ts";
 
 export const server = fastify({
   logger: {
@@ -146,6 +150,8 @@ server.register(authRoute);
 server.register(getChannelsRoute);
 server.register(getChannelRoute);
 server.register(createChannelRoute);
+server.register(getOnboardingRoute);
+server.register(skipOnboardingInviteRoute);
 server.register(updateChannelRoute);
 server.register(deleteChannelRoute);
 
@@ -178,6 +184,7 @@ server.register(getProjectsRoute);
 server.register(getProjectRoute);
 server.register(searchResourcesRoute);
 server.register(createProjectRoute);
+server.register(generateAudioRoute);
 server.register(getBestMomentsRoute);
 server.register(sendBestMomentToSocialMediaRoute);
 
@@ -222,3 +229,4 @@ server.register(abortMultipartUploadRoute);
 server.register(listMultipartUploadPartsRoute);
 
 server.register(getProjectsExternalRoute);
+server.register(generateAudioExternalRoute);

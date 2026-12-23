@@ -7,30 +7,21 @@ import { SidebarNavButton } from "./sidebar-nav-button";
 import {
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarMenuAction,
   SidebarMenuBadge,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import {
   Activity,
   ChartPieIcon,
-  ChevronRight,
   Settings2Icon,
   TvMinimal,
   UsersIcon,
   Webhook,
   LayoutDashboard
 } from "lucide-react";
-import { Link, useParams } from "@tanstack/react-router";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "./ui/collapsible";
+import { useParams } from "@tanstack/react-router";
 import { getMembersCountHttp } from "@/http/organization/get-members-count.http";
 import { getChannelsHttp } from "@/http/channel/get-channels.http";
+import { formatBadgeCount } from "@/utils/format-badge-count";
 
 export function NavMain() {
   const { slug } = useParams({ from: "/orgs/$slug" });
@@ -56,7 +47,7 @@ export function NavMain() {
         <AnimatedSidebarMenuItem>
           <SidebarNavButton icon={TvMinimal} label="Channels" description="Manage your organization's channels" to={"/orgs/$slug/channels"} params={{ slug }} />
           {
-            channelsData && <SidebarMenuBadge>{channelsData.channels.length}</SidebarMenuBadge>
+            channelsData && <SidebarMenuBadge className="text-muted-foreground">{formatBadgeCount(channelsData.channels.length)}</SidebarMenuBadge>
           }
         </AnimatedSidebarMenuItem>
 
@@ -75,36 +66,13 @@ export function NavMain() {
         <AnimatedSidebarMenuItem>
           <SidebarNavButton icon={UsersIcon} label="Members" description="Manage members and invitations" to={"/orgs/$slug/members"} params={{ slug }} />
           {
-            membersCountData && <SidebarMenuBadge>{membersCountData.count}</SidebarMenuBadge>
+            membersCountData && <SidebarMenuBadge className="text-muted-foreground">{formatBadgeCount(membersCountData.count)}</SidebarMenuBadge>
           }
         </AnimatedSidebarMenuItem>
 
-        <Collapsible>
-          <AnimatedSidebarMenuItem>
-            <SidebarNavButton icon={Settings2Icon} label="Settings" description="Manage organization settings" to={"/orgs/$slug/settings"} params={{ slug }} />
-            <CollapsibleTrigger asChild>
-              <SidebarMenuAction className="cursor-pointer data-[state=open]:rotate-90 ">
-                <ChevronRight />
-                <span className="sr-only">Toggle</span>
-              </SidebarMenuAction>
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <SidebarMenuSub>
-                <SidebarMenuSubItem>
-                  <SidebarMenuSubButton asChild>
-                    <Link
-                      to="/orgs/$slug/settings"
-                      params={{ slug }}
-                      search={{ tab: "general" }}
-                    >
-                      <span>General</span>
-                    </Link>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              </SidebarMenuSub>
-            </CollapsibleContent>
-          </AnimatedSidebarMenuItem>
-        </Collapsible>
+        <AnimatedSidebarMenuItem>
+          <SidebarNavButton icon={Settings2Icon} label="Settings" description="Manage organization settings" to={"/orgs/$slug/settings"} params={{ slug }} />
+        </AnimatedSidebarMenuItem>
       </AnimatedSidebarMenu>
     </SidebarGroup>
   );
