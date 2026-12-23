@@ -109,7 +109,7 @@ export function StarredFolders() {
             </PopoverContent>
           </Popover>
           {!isStarredFoldersEmpty && (
-            <SidebarMenuBadge>{formatBadgeCount(folders.length)}</SidebarMenuBadge>
+            <SidebarMenuBadge className="text-muted-foreground">{formatBadgeCount(folders.length)}</SidebarMenuBadge>
           )}
     </AnimatedSidebarMenuItem>
   );

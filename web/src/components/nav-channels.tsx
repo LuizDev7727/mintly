@@ -48,7 +48,7 @@ export function NavChannels() {
         <AnimatedSidebarMenuItem>
           <SidebarNavButton icon={Workflow} label="Integrations" description="Connect your social networks" to={"/orgs/$slug/channels/$channel/integrations"} params={{ slug, channel }} />
           {
-            integrationsData && <SidebarMenuBadge>{formatBadgeCount(integrationsData.integrations.length)}</SidebarMenuBadge>
+            integrationsData && <SidebarMenuBadge className="text-muted-foreground">{formatBadgeCount(integrationsData.integrations.length)}</SidebarMenuBadge>
           }
         </AnimatedSidebarMenuItem>
 

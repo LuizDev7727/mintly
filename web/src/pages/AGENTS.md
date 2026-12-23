@@ -30,7 +30,7 @@ Os dados vêm de `useQuery` chamando uma função de `@/http/**/*.http.ts` (ver 
 ## Params e search params
 
 - Leia params no componente que precisa, com `useParams({ from: "/orgs/$slug" })`; não passe `slug`/`channel` por prop por várias camadas.
-- Estado de filtro/paginação na URL usa **nuqs** (`useQueryState`), como nas telas de listagem — ver a skill `nuqs`. `validateSearch` só aparece em `settings`; para um filtro novo, siga o nuqs.
+- Estado de filtro/paginação na URL usa **nuqs** (`useQueryState`), como nas telas de listagem — ver a skill `nuqs`. Para um filtro novo, siga o nuqs.
 
 ## Guards
 
