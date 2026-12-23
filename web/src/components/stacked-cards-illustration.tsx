@@ -41,17 +41,17 @@ export function StackedCardsIllustration() {
         {...enter(0.2)}
         className="absolute inset-x-0 top-6 flex h-16 items-center gap-3 rounded-lg border border-border bg-background px-4 shadow-sm"
       >
-        <div className="size-8 shrink-0 rounded bg-muted" />
+        <div className="aspect-video h-9 shrink-0 rounded-sm bg-muted" />
         <div className="flex flex-1 flex-col gap-1.5">
           <motion.div
             animate={reduce ? undefined : { opacity: [1, 0.5] }}
             transition={{ ...IDLE, duration: 1.4 }}
-            className="h-2.5 w-3/4 rounded bg-muted"
+            className="h-3.5 w-3/4 rounded bg-muted"
           />
           <motion.div
             animate={reduce ? undefined : { opacity: [0.7, 0.35] }}
             transition={{ ...IDLE, duration: 1.4, delay: 0.3 }}
-            className="h-2 w-1/2 rounded bg-muted"
+            className="h-3 w-1/2 rounded bg-muted"
           />
         </div>
       </motion.div>
