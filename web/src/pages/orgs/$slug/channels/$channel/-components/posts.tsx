@@ -13,6 +13,7 @@ import { useViewMode } from "@/context/view-mode-context";
 import { PostGridView } from "./post-grid-view";
 import { PostListView } from "./post-list-view";
 import { PostsLoading } from "./posts-loading";
+import { PostsSelectionBar } from "./posts-selection-bar";
 
 const POST_STATUSES = [
   "PROCESSING",
@@ -90,7 +91,7 @@ export function Posts() {
   const isPostsEmpty = posts.length === 0;
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
+    <div className="relative flex flex-1 flex-col gap-4">
       {!isPostsEmpty && view === "grid" && <PostGridView posts={posts} />}
       {!isPostsEmpty && view === "list" && <PostListView posts={posts} />}
 
@@ -101,6 +102,8 @@ export function Posts() {
           <PostsPagination totalPages={totalPages} totalCount={totalCount} />
         </div>
       )}
+
+      <PostsSelectionBar />
     </div>
   );
 }

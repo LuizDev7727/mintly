@@ -43,7 +43,6 @@ export function MoveToFolderButton() {
   const [browsingFolderTitle, setBrowsingFolderTitle] = useState<string | null>(null);
   const [page, setPage] = useState(0);
 
-  const isNoPostsSelected = postsSelected.length === 0;
   const isRoot = browsingFolderId === null;
 
   const { data, isLoading } = useQuery({
@@ -149,8 +148,7 @@ export function MoveToFolderButton() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button disabled={isNoPostsSelected} className="flex-1">
-          <ArrowLeftRight className="size-4" />
+        <Button variant="outline" size="sm">
           Move to folder
         </Button>
       </DialogTrigger>
