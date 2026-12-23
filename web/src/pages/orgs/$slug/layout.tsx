@@ -11,7 +11,7 @@ import { NavigationBreadcrumb } from "@/components/navigation-breadcrumb";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
-import { AiChatPanel } from "@/components/ai-chat";
+import { SupportChat } from "@/components/support-chat";
 import { useBoolVariation } from "@launchdarkly/react-sdk";
 import { LaunchDarklyIdentify } from "@/components/launchdarkly-identify";
 
@@ -37,8 +37,8 @@ export const Route = createFileRoute("/orgs/$slug")({
 
 function OrganizationLayout() {
 
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const isAiChatEnabled = useBoolVariation("ai-chat", false)
+  const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const isSupportChatEnabled = useBoolVariation("ai-chat", false)
 
   return (
     <SidebarProvider>
@@ -52,15 +52,15 @@ function OrganizationLayout() {
             <NavigationBreadcrumb/>
           </div>
           <div className="flex items-center gap-x-3">
-            {isAiChatEnabled && (
+            {isSupportChatEnabled && (
               <Button
                 variant="ghost"
                 size="icon-sm"
-                data-active={isChatOpen}
-                onClick={() => setIsChatOpen((open) => !open)}
+                data-active={isSupportOpen}
+                onClick={() => setIsSupportOpen((open) => !open)}
               >
                 <Sparkles />
-                <span className="sr-only">Toggle AI chat</span>
+                <span className="sr-only">Ask Mintly</span>
               </Button>
             )}
           </div>
@@ -69,8 +69,8 @@ function OrganizationLayout() {
           <Outlet />
         </div>
       </SidebarInset>
-      {isAiChatEnabled && (
-        <AiChatPanel open={isChatOpen} onOpenChange={setIsChatOpen} />
+      {isSupportChatEnabled && (
+        <SupportChat open={isSupportOpen} onOpenChange={setIsSupportOpen} />
       )}
     </SidebarProvider>
   );
