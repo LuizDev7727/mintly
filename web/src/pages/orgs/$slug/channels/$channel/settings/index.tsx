@@ -2,8 +2,8 @@ import { getChannelHttp } from "@/http/channel/get-channel.http";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { Suspense } from "react";
-import { UpdateChannelNameForm } from "./-components/update-channel-name-form";
-import { DeleteChannel } from "./-components/delete-channel";
+import { ChannelSettingsForm } from "./-components/channel-settings-form";
+import { ChannelSettingsLoading } from "./-components/channel-settings-loading";
 
 export const Route = createFileRoute("/orgs/$slug/channels/$channel/settings/")(
   {
@@ -19,19 +19,17 @@ export const Route = createFileRoute("/orgs/$slug/channels/$channel/settings/")(
 
 function ChannelSettingsPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold">Channel Settings</h1>
+    <div className="mx-auto flex w-full max-w-160 flex-1 flex-col gap-6 pt-2">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold">Channel</h1>
         <p className="text-sm text-muted-foreground">
-          Manage your channel settings
+          Manage the name, avatar and description of this channel.
         </p>
       </div>
 
-      <div className="flex flex-col gap-4">
-        <Suspense fallback={<p>Loading...</p>}>
-          <ChannelSettingsContent />
-        </Suspense>
-      </div>
+      <Suspense fallback={<ChannelSettingsLoading />}>
+        <ChannelSettingsContent />
+      </Suspense>
     </div>
   );
 }
@@ -47,9 +45,11 @@ function ChannelSettingsContent() {
   });
 
   return (
-    <>
-      <UpdateChannelNameForm id={channel.id} name={channel.name} />
-      <DeleteChannel id={channel.id} name={channel.name} />
-    </>
+    <ChannelSettingsForm
+      key={channel.id}
+      id={channel.id}
+      name={channel.name}
+      description={channel.description}
+    />
   );
 }

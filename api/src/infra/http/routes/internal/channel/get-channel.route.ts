@@ -21,6 +21,7 @@ export const getChannelRoute: FastifyPluginAsyncZod = async (app) => {
           200: z.object({
             id: z.string(),
             name: z.string(),
+            description: z.string(),
           }),
         },
       },

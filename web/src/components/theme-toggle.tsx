@@ -1,10 +1,18 @@
 import { useCallback, useRef } from "react";
 import { flushSync } from "react-dom";
-import { MoonIcon, SunIcon } from "lucide-react";
+import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
-import { Toggle } from "./ui/toggle";
+import { SegmentedControl } from "./segmented-control";
 
 const TRANSITION_DURATION = 400;
+
+type ThemeOption = "light" | "dark" | "system";
+
+const THEME_OPTIONS = [
+  { value: "light", label: "Light theme", icon: SunIcon },
+  { value: "dark", label: "Dark theme", icon: MoonIcon },
+  { value: "system", label: "System theme", icon: MonitorIcon },
+] as const;
 
 // All coordinates are percentages of the snapshot reference box: Chrome renders
 // absolute px clip-path coordinates on ::view-transition-new(root) unscaled on
@@ -32,113 +40,92 @@ function getCircleClipPaths(
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const isTransitioningRef = useRef(false);
 
-  const isDark =
-    theme === "dark" ||
-    (theme === "system" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const handleThemeChange = useCallback(
+    (nextTheme: ThemeOption, origin: HTMLElement) => {
+      if (
+        nextTheme === theme ||
+        isTransitioningRef.current ||
+        document.documentElement.dataset.themeVt === "active"
+      ) {
+        return;
+      }
 
-  const handleThemeToggle = useCallback(() => {
-    const button = buttonRef.current;
+      if (typeof document.startViewTransition !== "function") {
+        setTheme(nextTheme);
+        return;
+      }
 
-    if (
-      !button ||
-      isTransitioningRef.current ||
-      document.documentElement.dataset.themeVt === "active"
-    ) {
-      return;
-    }
+      // innerWidth/innerHeight (not visualViewport): percentages must resolve
+      // against the snapshot reference box, which includes classic scrollbars.
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
 
-    const nextTheme = theme === "light" ? "dark" : "light";
+      const { top, left, width, height } = origin.getBoundingClientRect();
+      const x = left + width / 2;
+      const y = top + height / 2;
 
-    if (typeof document.startViewTransition !== "function") {
-      setTheme(nextTheme);
-      return;
-    }
+      const maxRadius = Math.hypot(
+        Math.max(x, viewportWidth - x),
+        Math.max(y, viewportHeight - y),
+      );
 
-    // innerWidth/innerHeight (not visualViewport): percentages must resolve
-    // against the snapshot reference box, which includes classic scrollbars.
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
+      const clipPath = getCircleClipPaths(
+        x,
+        y,
+        maxRadius,
+        viewportWidth,
+        viewportHeight,
+      );
 
-    const { top, left, width, height } = button.getBoundingClientRect();
-    const x = left + width / 2;
-    const y = top + height / 2;
+      const root = document.documentElement;
+      root.dataset.themeVt = "active";
+      root.style.setProperty(
+        "--theme-toggle-vt-duration",
+        `${TRANSITION_DURATION}ms`,
+      );
+      // Pin the collapsed clip-path via CSS so the browser doesn't paint the
+      // new theme unclipped between snapshot and the ready.then() JS animation.
+      root.style.setProperty("--theme-vt-clip-from", clipPath[0]);
 
-    const maxRadius = Math.hypot(
-      Math.max(x, viewportWidth - x),
-      Math.max(y, viewportHeight - y),
-    );
+      const cleanup = () => {
+        isTransitioningRef.current = false;
+        delete root.dataset.themeVt;
+        root.style.removeProperty("--theme-toggle-vt-duration");
+        root.style.removeProperty("--theme-vt-clip-from");
+      };
 
-    const clipPath = getCircleClipPaths(
-      x,
-      y,
-      maxRadius,
-      viewportWidth,
-      viewportHeight,
-    );
+      isTransitioningRef.current = true;
+      const transition = document.startViewTransition(() => {
+        flushSync(() => setTheme(nextTheme));
+      });
 
-    const root = document.documentElement;
-    root.dataset.themeVt = "active";
-    root.style.setProperty(
-      "--theme-toggle-vt-duration",
-      `${TRANSITION_DURATION}ms`,
-    );
-    // Pin the collapsed clip-path via CSS so the browser doesn't paint the
-    // new theme unclipped between snapshot and the ready.then() JS animation.
-    root.style.setProperty("--theme-vt-clip-from", clipPath[0]);
+      transition?.finished?.finally(cleanup).catch(() => {});
 
-    const cleanup = () => {
-      isTransitioningRef.current = false;
-      delete root.dataset.themeVt;
-      root.style.removeProperty("--theme-toggle-vt-duration");
-      root.style.removeProperty("--theme-vt-clip-from");
-    };
-
-    isTransitioningRef.current = true;
-    const transition = document.startViewTransition(() => {
-      flushSync(() => setTheme(nextTheme));
-    });
-
-    transition?.finished?.finally(cleanup).catch(() => {});
-
-    transition?.ready
-      ?.then(() => {
-        document.documentElement.animate(
-          { clipPath },
-          {
-            duration: TRANSITION_DURATION,
-            easing: "ease-in-out",
-            fill: "forwards",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      })
-      .catch(() => {});
-  }, [theme, setTheme]);
+      transition?.ready
+        ?.then(() => {
+          document.documentElement.animate(
+            { clipPath },
+            {
+              duration: TRANSITION_DURATION,
+              easing: "ease-in-out",
+              fill: "forwards",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        })
+        .catch(() => {});
+    },
+    [theme, setTheme],
+  );
 
   return (
-    <Toggle
-      ref={buttonRef}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className="group p-0 cursor-pointer size-8 rounded-full border-none shadow-none data-[state=on]:bg-transparent data-[state=on]:hover:bg-muted"
-      onPressedChange={handleThemeToggle}
-      pressed={isDark}
-      variant="outline"
-    >
-      {/* Note: After dark mode implementation, rely on dark: prefix rather than group-data-[state=on]: */}
-      <MoonIcon
-        aria-hidden="true"
-        className="shrink-0 scale-0 opacity-0 transition-all group-data-[state=on]:scale-100 group-data-[state=on]:opacity-100"
-        size={16}
-      />
-      <SunIcon
-        aria-hidden="true"
-        className="absolute shrink-0 scale-100 opacity-100 transition-all group-data-[state=on]:scale-0 group-data-[state=on]:opacity-0"
-        size={16}
-      />
-    </Toggle>
+    <SegmentedControl
+      label="Theme"
+      value={theme}
+      options={[...THEME_OPTIONS]}
+      onChange={handleThemeChange}
+    />
   );
 }

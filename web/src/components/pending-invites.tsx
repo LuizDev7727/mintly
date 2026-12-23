@@ -1,59 +1,68 @@
-import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Spinner } from "@/components/ui/spinner";
-import { Bell, X } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { getInitials } from "@/utils/get-initials";
-import { dayjs } from "@/lib/dayjs";
-import { Separator } from "./ui/separator";
+import { Bell, Mail, RefreshCw, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import { InlineError } from "@/components/inline-error";
+import { InviteNotificationCard } from "@/components/invite-notification-card";
+import { PullToRefresh } from "@/components/pull-to-refresh";
 import {
   getPendingInvitesHttp,
   type GetPendingInvitesResponse,
 } from "@/http/invitation/get-pending-invites.http";
 import { acceptInviteHttp } from "@/http/invitation/accept-invite.http";
 import { declineInviteHttp } from "@/http/invitation/decline-invite.http";
-import { Badge } from "./ui/badge";
+import { formatBadgeCount } from "@/utils/format-badge-count";
 
 export function PendingInvites() {
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, isRefetching, refetch } = useQuery({
     queryKey: ["pending-invites"],
     queryFn: getPendingInvitesHttp,
   });
 
   const invites = data?.invites ?? [];
-
-  const isPendingInvitesEmpty = invites.length === 0;
-
   const unreadCount = invites.length;
+
+  const hasInvites = unreadCount > 0;
+  // Sem dado nenhum: a lista não existe. Com dado: a lista antiga continua na tela.
+  const hasLoadError = isError && !data;
+  const hasRefreshError = isError && !!data;
+  const isEmpty = !isLoading && !hasLoadError && !hasInvites;
+
+  function removeInviteFromList(inviteId: string) {
+    queryClient.setQueryData<GetPendingInvitesResponse>(
+      ["pending-invites"],
+      (old) => {
+        if (!old) return old;
+
+        return {
+          invites: old.invites.filter((invite) => invite.id !== inviteId),
+        };
+      },
+    );
+  }
 
   const {
     mutate: handleAccept,
     isPending: isAccepting,
+    isError: hasAcceptError,
     variables: acceptVariables,
   } = useMutation({
     mutationFn: acceptInviteHttp,
+    // A falha aparece no próprio card, então não há toast global.
+    onError: () => undefined,
     onSuccess: (_, variables) => {
-      queryClient.setQueryData<GetPendingInvitesResponse>(
-        ["pending-invites"],
-        (old) => {
-          if (!old) return old;
-
-          return {
-            invites: old.invites.filter(
-              (invite) => invite.id !== variables.inviteId,
-            ),
-          };
-        },
-      );
+      removeInviteFromList(variables.inviteId);
       queryClient.invalidateQueries({
-        queryKey: ["organizations"]
+        queryKey: ["organizations"],
       });
     },
   });
@@ -61,135 +70,167 @@ export function PendingInvites() {
   const {
     mutate: handleDecline,
     isPending: isDeclining,
+    isError: hasDeclineError,
     variables: declineVariables,
   } = useMutation({
     mutationFn: declineInviteHttp,
-    onSuccess: (_, variables) => {
-      queryClient.setQueryData<GetPendingInvitesResponse>(
-        ["pending-invites"],
-        (old) => {
-          if (!old) return old;
-
-          return {
-            invites: old.invites.filter(
-              (invite) => invite.id !== variables.inviteId,
-            ),
-          };
-        },
-      );
-    },
+    onError: () => undefined,
+    onSuccess: (_, variables) => removeInviteFromList(variables.inviteId),
   });
 
+  async function handleRefresh() {
+    await refetch();
+  }
+
   return (
-    <Popover>
-      <PopoverTrigger asChild>
+    <Sheet>
+      <SheetTrigger asChild>
         <button
+          type="button"
           aria-label="Open notifications"
-          className="relative px-0.5"
-          disabled={isLoading}
-          // size="icon-sm"
-          // variant="ghost"
+          className="relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground data-[state=open]:bg-sidebar-accent"
         >
           <Bell size={16} />
-          {unreadCount > 0 && (
-            <Badge className="-top-2 -translate-x-1/2 absolute left-full min-w-5 px-1">
-              {unreadCount > 99 ? "99+" : unreadCount}
-            </Badge>
+          {hasInvites && (
+            <>
+              <span
+                aria-hidden="true"
+                className="absolute top-1 right-1.5 size-2 rounded-full bg-primary ring-2 ring-sidebar"
+              />
+              <span className="sr-only">{unreadCount} pending invites</span>
+            </>
           )}
         </button>
-      </PopoverTrigger>
-      <PopoverContent className="ml-4 p-1">
-        <div className="flex items-baseline justify-between px-3 pt-2">
-          <div className="font-semibold text-sm">Pending Invites</div>
-        </div>
-        <Separator />
-        {isPendingInvitesEmpty ? (
-          <div className="p-4 pt-0">
-            <p className="text-muted-foreground">No pending invites</p>
+      </SheetTrigger>
+
+      <SheetContent
+        side="right"
+        showCloseButton={false}
+        className="gap-0 bg-background p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-110"
+      >
+        <header className="flex h-14 shrink-0 items-center justify-between px-5">
+          <SheetTitle className="text-base font-semibold">
+            Notifications
+          </SheetTitle>
+          <SheetDescription className="sr-only">
+            Invites to join organizations.
+          </SheetDescription>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Refresh notifications"
+              data-refreshing={isRefetching}
+              disabled={isRefetching}
+              onClick={() => refetch()}
+              className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none data-[refreshing=true]:[&>svg]:animate-spin"
+            >
+              <RefreshCw size={16} />
+            </button>
+            <SheetClose asChild>
+              <button
+                type="button"
+                aria-label="Close"
+                className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <X size={16} />
+              </button>
+            </SheetClose>
           </div>
-        ) : (
-          invites.map((notification) => {
+        </header>
+
+        <div className="flex shrink-0 gap-6 border-b px-5">
+          <span
+            aria-current="page"
+            className="flex h-10 items-center gap-2 border-b-2 border-foreground text-sm font-medium text-foreground"
+          >
+            Invites
+            {hasInvites && (
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+                {formatBadgeCount(unreadCount)}
+              </span>
+            )}
+          </span>
+        </div>
+
+        <PullToRefresh
+          ariaLabel="Invites"
+          className="min-h-0 flex-1 bg-transparent"
+          onRefresh={handleRefresh}
+        >
+          {hasRefreshError && (
+            <InlineError
+              className="m-4"
+              title="Couldn't refresh"
+              description="Showing the notifications you already had."
+              actionLabel="Try again"
+              onAction={() => refetch()}
+            />
+          )}
+
+          {hasLoadError && (
+            <InlineError
+              className="m-4"
+              title="Couldn't load notifications"
+              description="Something went wrong on our side. Nothing was lost."
+              actionLabel="Try again"
+              onAction={() => refetch()}
+            />
+          )}
+
+          {isLoading && (
+            <div aria-busy="true">
+              {[0, 1, 2].map((item) => (
+                <div key={item} className="flex gap-3 border-b px-5 py-4">
+                  <Skeleton className="size-7 shrink-0 rounded-lg" />
+                  <div className="flex-1 space-y-2">
+                    <Skeleton className="h-3 w-1/3" />
+                    <Skeleton className="h-3 w-3/4" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {isEmpty && (
+            <div className="flex flex-col items-center gap-3 px-8 pt-24 text-center">
+              <div className="flex size-10 items-center justify-center rounded-xl border bg-muted text-muted-foreground">
+                <Mail aria-hidden="true" className="size-4" />
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-medium">No pending invites</p>
+                <p className="text-xs text-muted-foreground">
+                  When someone invites you to an organization, it shows up
+                  here.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {invites.map((invite) => {
             const isAcceptingThis =
-              isAccepting && acceptVariables?.inviteId === notification.id;
+              isAccepting && acceptVariables?.inviteId === invite.id;
             const isDecliningThis =
-              isDeclining && declineVariables?.inviteId === notification.id;
-            const isProcessing = isAcceptingThis || isDecliningThis;
+              isDeclining && declineVariables?.inviteId === invite.id;
+            const hasAcceptFailed =
+              hasAcceptError && acceptVariables?.inviteId === invite.id;
+            const hasDeclineFailed =
+              hasDeclineError && declineVariables?.inviteId === invite.id;
 
             return (
-              <div
-                key={notification.id}
-                className="z-50 max-w-100 rounded-md p-2 shadow-lg"
-              >
-                <div className="flex gap-3">
-                  <Avatar>
-                    {notification.author.avatarUrl && (
-                      <AvatarImage src={notification.author.avatarUrl} />
-                    )}
-                    <AvatarFallback>
-                      {getInitials(notification.author.name)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex grow flex-col gap-3">
-                    <div className="space-y-1">
-                      <p className="text-muted-foreground text-sm">
-                        <a
-                          className="font-medium text-foreground hover:underline"
-                          href="#"
-                        >
-                          {notification.author.name}
-                        </a>{" "}
-                        mentioned you in{" "}
-                        <a
-                          className="font-medium text-foreground hover:underline"
-                          href="#"
-                        >
-                          {notification.organization.name}
-                        </a>
-                        .
-                      </p>
-                      <p className="text-muted-foreground text-xs">
-                        {dayjs(notification.createdAt).fromNow()}
-                      </p>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        disabled={isProcessing}
-                        onClick={() =>
-                          handleAccept({ inviteId: notification.id })
-                        }
-                      >
-                        {isAcceptingThis ? <Spinner /> : "Accept"}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={isProcessing}
-                        onClick={() =>
-                          handleDecline({ inviteId: notification.id })
-                        }
-                      >
-                        {isDecliningThis ? <Spinner /> : "Decline"}
-                      </Button>
-                    </div>
-                  </div>
-                  <Button
-                    aria-label="Close notification"
-                    className="group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"
-                    variant="ghost"
-                  >
-                    <X
-                      aria-hidden="true"
-                      className="opacity-60 transition-opacity group-hover:opacity-100"
-                      size={16}
-                    />
-                  </Button>
-                </div>
-              </div>
+              <InviteNotificationCard
+                key={invite.id}
+                invite={invite}
+                isAccepting={isAcceptingThis}
+                isDeclining={isDecliningThis}
+                hasAcceptFailed={hasAcceptFailed}
+                hasDeclineFailed={hasDeclineFailed}
+                onAccept={() => handleAccept({ inviteId: invite.id })}
+                onDecline={() => handleDecline({ inviteId: invite.id })}
+              />
             );
-          })
-        )}
-      </PopoverContent>
-    </Popover>
+          })}
+        </PullToRefresh>
+      </SheetContent>
+    </Sheet>
   );
 }

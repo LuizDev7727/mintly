@@ -1,22 +1,21 @@
 import { useViewMode } from "@/context/view-mode-context";
 import { LayoutGrid, TextAlignJustify } from "lucide-react";
+import { SegmentedControl } from "./segmented-control";
+
+const VIEW_OPTIONS = [
+  { value: "list", label: "List view", icon: TextAlignJustify },
+  { value: "grid", label: "Grid view", icon: LayoutGrid },
+] as const;
 
 export function SwitchViewMode() {
   const { view, setView } = useViewMode();
 
-  const nextView = view === "grid" ? "list" : "grid";
-
   return (
-    <button
-      type="button"
-      className="cursor-pointer"
-      onClick={() => setView(nextView)}
-    >
-      {nextView === "grid" ? (
-        <LayoutGrid className="size-3" />
-      ) : (
-        <TextAlignJustify className="size-3" />
-      )}
-    </button>
+    <SegmentedControl
+      label="View mode"
+      value={view}
+      options={[...VIEW_OPTIONS]}
+      onChange={(value) => setView(value)}
+    />
   );
 }

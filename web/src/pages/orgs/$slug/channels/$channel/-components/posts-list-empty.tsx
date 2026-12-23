@@ -5,8 +5,9 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Image } from "lucide-react";
 import { useQueryState } from "nuqs";
+import { FolderEmptyIllustration } from "./folder-empty-illustration";
+import { PostsEmptyIllustration } from "./posts-empty-illustration";
 
 export function PostsListEmpty() {
   const [currentFolderName] = useQueryState("folder_name");
@@ -18,24 +19,28 @@ export function PostsListEmpty() {
     <Empty className="h-full">
       <EmptyHeader>
         <EmptyMedia>
-          <Image className="size-4" />
+          {isRootFolder ? (
+            <PostsEmptyIllustration />
+          ) : (
+            <FolderEmptyIllustration />
+          )}
         </EmptyMedia>
         {isRootFolder ? (
-          <EmptyTitle>No posts yet</EmptyTitle>
+          <EmptyTitle className="text-sm">No posts yet</EmptyTitle>
         ) : (
-          <EmptyTitle>This folder is empty</EmptyTitle>
+          <EmptyTitle className="text-sm">This folder is empty</EmptyTitle>
         )}
         {isRootFolder && (
-          <EmptyDescription>
+          <EmptyDescription className="text-xs">
             This channel doesn&apos;t have any posts yet
             {titleFilter && ` matching "${titleFilter}"`}.
           </EmptyDescription>
         )}
         {!isRootFolder && (
-          <EmptyDescription>
+          <EmptyDescription className="text-xs">
             No posts found in{" "}
             <span className="font-semibold">{currentFolderName}</span>
-            {titleFilter && ` matching "${titleFilter}"`}.{" "}
+            {titleFilter && ` matching "${titleFilter}"`}.
           </EmptyDescription>
         )}
       </EmptyHeader>
