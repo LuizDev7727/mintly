@@ -3,7 +3,8 @@ import { api } from "../api";
 type UpdateOrganizationParams = {
   slug: string;
   name: string;
-  avatarKey: string | null;
+  // undefined keeps the current logo; null removes it
+  avatarKey?: string | null;
 };
 
 export async function updateOrganizationHttp(

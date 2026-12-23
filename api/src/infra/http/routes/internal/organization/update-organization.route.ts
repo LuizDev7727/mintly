@@ -18,7 +18,7 @@ export const updateOrganizationRoute: FastifyPluginAsyncZod = async (app) => {
         }),
         body: z.object({
           name: z.string().min(1).max(32),
-          avatarKey: z.string().nullable(),
+          avatarKey: z.string().nullable().optional(),
         }),
         response: {
           204: z.never(),
